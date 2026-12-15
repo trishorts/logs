@@ -152,6 +152,9 @@ This folder is a `/project`-managed research project. **You are de facto working
 42. **Calibrate a new link route on entries whose answer is already known, before counting what it recovers.** NCBI Gene
     ids were tried after exact sequence (1 gene) and gene names (labels only). 99.2% agreement on 10,924 known rat entries
     is what made the 2,386 recovered ones believable (`tools/GeneIdBridge`).
+43. **Set Parquet.Net's compression level.** Its default, `SmallestSize`, is about 11 times slower than `Optimal` for a
+    file about a third smaller. And in DuckDB, `USING SAMPLE` beside a `WHERE` samples the table before the filter: put the
+    filter in a subquery.
 
 ## Running things
 
@@ -164,9 +167,11 @@ python -m logs_orthology.resolve --reference          # -> results/resolution_hu
 python -m logs_orthology.resolve --accessions ids.tsv # accession[<TAB>contaminant] per line
 python tests/test_contracts.py         # 10 contract tests
 python tests/test_resolve.py           # 21 resolver contracts (last one reconciles on real data)
-python tests/test_reported_claims.py   # 42 claims already sent to a partner
+python tests/test_reported_claims.py   # 43 claims already sent to a partner
 dotnet run --project tools/ResidueLegs -c Release -- <out.json> <trees> <aa.fasta.gz> <sp>=<genes>,<xref>,<db.xml>... ...   # UniProt vs Ensembl copies within a gene
 dotnet run --project tools/CheckResidueCorrespondence -c Release -- <out.json> 116 data/compara results/gene_sets <sites.tsv> <sp>=<db.xml>,... ...   # the mapper over whole proteomes (~7 min)
+dotnet run --project tools/BuildResidueCorrespondence -c Release -- <out dir> 116 data/compara results/gene_sets <sites.tsv | -> <sp>=<db.xml>,... ...   # the residue table (~13 min for every residue)
+python -m logs_orthology.residue_table_check <table dir> results/residue_correspondence_check_e116.json --out results/residue_table_check_e116.json   # DuckDB reads it back
 dotnet run --project tools/GeneIdBridge -c Release -- <out.json> 116 data/compara results/gene_sets <sp>=<db.xml> ...   # the NCBI Gene route (v3), calibrated and counted
 python -m logs_orthology.manifest       # -> results/resolver_inputs_e116.{json,md}
 dotnet run --project tools/BuildGeneSet -c Release -- <gtf.gz> results/gene_sets/<Species>.116.genes.tsv.gz

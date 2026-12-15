@@ -129,16 +129,16 @@ Each of these cost real time on 2026-09-22.
 
 ## Where it stands (2026-12-15)
 
-**Pick up at:** run the thread inbox (LOGS-P9 decides what the first residue table covers; LOGS-X1 decides who adds a
-catalog column). Check mzLib #1672's review. Then build **the residue table writer**, the second half of the builder:
-- C# in mzLib, beside `OrthologySnapshotWriter`, whose Parquet helpers are private and write one row group per table, so
-  a table of 86 million rows needs several row groups. Run `/oracle mzLib` again first (its finding
-  `residue-correspondence-builder` is saved).
-- It writes the rows of `ResidueCorrespondenceMapper` with the provenance columns (`orthology_snapshot_id`, `msa_sha256`,
-  `aligner` = the mapper's `WithinGeneMethod`, both gene-set sha256s), the membership table
-  `(search_database_sha256, accession, sequence_sha256)`, and a manifest.
-- It is stacked on #1672, so it stays a draft on the trishorts fork until #1672 merges.
-- Whole proteomes or only supplied sites is LOGS-P9; the mapper does both. Measure the file size before promising (a).
+**Pick up at:** run the thread inbox (LOGS-P9: which residues the first table covers; we recommended every residue. LOGS-X1:
+who adds a catalog column). Then check the two upstream PRs below. Nothing more can be built on the residue table until #1672
+merges. When it does:
+- rebase the writer (`git rebase --onto smith/master 2076ed0a7` in `code/mzLib-residue-table`) and open it upstream, with both
+  labels, the six referees and board #19;
+- once #1673 is in too, add its NCBI Gene table to the writer's table id and manifest (they name only the UniProt xref), pass it
+  in `tools/BuildResidueCorrespondence`, and build the first real table. `snapshots/residues-116-trial` is a trial without the
+  rat fix, and must not be delivered;
+- check any table with `python -m logs_orthology.residue_table_check`. Ask the user how it is hosted (the orthology snapshot is
+  a GitHub release; this one is 359 MB), then tell ptmQtl, aging and PXReprise.
 
 Then **the pyMzLib bridge for v2**, which is blocked: pyMzLib's bump PRs #111, #112 and #113 (mzLib 1.0.598, 1.0.600,
 1.0.601) all fail to compile at `pkg/bridge/PtmQtl.cs:569` (`bool?` to `bool`), which is ptmQtl's verb, not ours. Once a
@@ -155,6 +155,7 @@ bump merges:
   It is independent of #1672. When it is released: add the three `.entrez.tsv.gz` files to the manifest
   (`logs_orthology.manifest`, `results/resolver_inputs_e116`), mark v3 shipped in `design/DEFINITIONS.md`, and tell
   PXReprise (it must pass the third file), aging and ptmQtl. The pyMzLib bridge then needs its two columns as well as v2's.
+- **trishorts/mzLib#42** (`ResidueCorrespondenceWriter`), a fork draft stacked on #1672.
 - **mzLib issue #1494** (ours, not urgent): the snapshot's `source_dump` names only the file, and `Dn`/`Ds` are
   undocumented.
 
@@ -172,6 +173,11 @@ bump merges:
   gets its gene through its NCBI Gene id. Rat entries with a gene go from 84.7% to 95.9% on agingPTM-v10
   (`results/gene_id_bridge_e116.json`), and human to rat residue rows that land from 68.2% to 78.9%
   (`results/residue_correspondence_check_ncbi-genes_e116.json`). Told PXReprise and aging (027) and ptmQtl (015).
+
+- **The residue table writer is written,** and a whole-proteome trial is 85,974,807 rows in 359 MB, 13 minutes to build
+  (`results/residue_table_check_e116.json`). ptmQtl told in 016.
+- **The aging executive summary is corrected** (`results/executive_summary_aging_2026-12-15.pdf`, not committed; it replaces the
+  2026-11-19 one, whose 5.4% and 6.5% were wrong).
 
 **Done since 2026-11-10** (the story is in `.project/journal.md`, 2026-11-19):
 - **`DEF-GENE-RESOLUTION v2` shipped:** #1578 merged 2026-11-12, in mzLib 1.0.598. dataRepo built it (035, 036;
@@ -244,8 +250,8 @@ python -m logs_orthology.catalog_bridge_review <catalog.duckdb>    # PXReprise #
 
 **Open, and your call:**
 
-- **`results/executive_summary_aging_2026-11-19.pdf`** (a two-page summary of this work for aging) is untracked.
-  Commit it only if you want it public.
+- **The aging summaries** (`results/executive_summary_aging_2026-12-15.pdf`, and the superseded 2026-11-19 one) are untracked.
+  Commit the new one only if you want it public.
 - The occupancy-manuscript findings have not been sent to Peter. mzLib #1337 **merged** on
   2026-09-23 and is in 1.0.592. The CNBr limit is documented as a non-goal, not guarded in code.
 - The `go` thread was dropped: its only content was the #1336 stack, and both PRs have merged.
@@ -278,7 +284,7 @@ Sanity-check before changing anything:
 
 ```powershell
 $env:PYTHONPATH = "E:\CodeReview\logs\src"
-python tests/test_reported_claims.py    # 42 claims already sent to a partner
+python tests/test_reported_claims.py    # 43 claims already sent to a partner
 python -m logs_orthology.manifest       # regenerate results/resolver_inputs_e116.{json,md}
 python tests/test_resolve.py            # 21 resolver contracts
 python tests/test_contracts.py          # 10 contract tests
@@ -306,7 +312,7 @@ python tests/test_contracts.py          # 10 contract tests
 
 | | |
 |---|---|
-| Commits | 184 |
+| Commits | 188 |
 | Sync | [`trishorts/logs`](https://github.com/trishorts/logs) |
 | Locked decisions | 58 |
 | Open gaps | 15 |
@@ -325,5 +331,6 @@ python tests/test_contracts.py          # 10 contract tests
 | `code/mzLib-xref-agreement` | feat/ensembl-xref-agreement | `049dd76a` | `049dd76a` | at pin |
 | `code/mzLib-residue-correspondence` | feat/residue-correspondence | `2076ed0a` | `2076ed0a` | at pin |
 | `code/mzLib-ncbi-gene-links` | feat/ncbi-gene-links | `1ba69d23` | `1ba69d23` | at pin |
+| `code/mzLib-residue-table` | feat/residue-correspondence-table | `871a96e2` | `871a96e2` | at pin |
 
 <!-- END GENERATED -->

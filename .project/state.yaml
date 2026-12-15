@@ -603,8 +603,9 @@ gaps:
   - >-
     PROTEIN_GENES LACKS ensembl_xref_agreement (2026-12-15): PXReprise 026, LOGS-X1 (they add it, or we open the PR).
   - >-
-    RESIDUE TABLE SCOPE (2026-12-15): LOGS-P9 to ptmQtl, every residue (about 86 million rows, file size unmeasured) or only
-    supplied sites.
+    RESIDUE TABLE SCOPE AND HOSTING (2026-12-15): LOGS-P9 to ptmQtl, every residue (recommended in 016: 359 MB) or only
+    supplied sites. Hosting of the first real table is not decided. The writer (trishorts/mzLib#42) names only the UniProt xref
+    in its id and manifest, so it must add #1673's NCBI Gene table before a v3 build.
 
 skip_log:
   - date: 2026-09-22
@@ -681,6 +682,13 @@ repos:
     base_clone: 'E:\GitClones\mzLib'
     pinned: 1ba69d23c765f821a8e9e563d88636d4e179cfd6
     pr: "https://github.com/smith-chem-wisc/mzLib/pull/1673 (OPEN 2026-12-15; board #19 In review; NCBI Gene route, DEF-GENE-RESOLUTION v3)"
+
+  - name: mzLib
+    worktree: code/mzLib-residue-table
+    branch: feat/residue-correspondence-table
+    base_clone: 'E:\GitClones\mzLib'
+    pinned: 871a96e21967512fc72ab25ce6e8a13b13b1808f
+    pr: "https://github.com/trishorts/mzLib/pull/42 (fork DRAFT 2026-12-15, stacked on #1672; ResidueCorrespondenceWriter)"
 
 github:
   remote: "https://github.com/trishorts/logs"

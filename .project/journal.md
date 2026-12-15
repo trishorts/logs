@@ -675,3 +675,10 @@ genes for 99.2 to 99.3% of those it answers) before counting what it recovers: 2
 human. Written as an optional third table of `EnsemblGeneResolver` (mzLib #1673, `DEF-GENE-RESOLUTION v3`). mzLib's own
 resolver leaves every v2 row unchanged. With both branches built together, GSK3B S9 maps to rat S9, and human to rat rows that
 land on a residue go from 68.2% to 78.9%. PXReprise 027, aging 027 and ptmQtl 015 sent. Claims 42/42.
+
+**Then the table writer** (trishorts/mzLib#42, a fork draft stacked on #1672). A whole-proteome trial: 85,974,807 rows, 359 MB,
+13 minutes. The first run was on course for about 50 minutes, because Parquet.Net compresses at `SmallestSize` by default; a
+benchmark showed `Optimal` about 11 times faster for a file about half as large again, so the writer sets it. DuckDB read the table back and agreed
+with the in-memory run on every count (`logs_orthology.residue_table_check`). That check's own first timing was wrong: DuckDB
+sampled before the filter. ptmQtl 016 recommends every residue. The aging summary was corrected and reissued for the user.
+Claims 43/43.
