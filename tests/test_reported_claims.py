@@ -774,6 +774,36 @@ def test_residue_mapper_as_sent_in_014_to_ptmqtl():
     assert (rat["genes_with_an_ortholog"], rat["without_an_entry"]) == (21274, 3920)
 
 
+def test_ncbi_gene_route_as_sent_in_027_to_pxreprise_and_aging_and_015_to_ptmqtl():
+    """DEF-GENE-RESOLUTION v3 (mzLib #1673): a gene through NCBI Gene for an entry no direct source links. Counted on the
+    agingPTM-v10 canonical databases, with mzLib's own resolver; its effect on residue rows with both branches built."""
+    d = json.loads((RESULTS / "gene_id_bridge_e116.json").read_text(encoding="utf-8"))
+    for sp, entries, before, after, rates in (("homo_sapiens", 20652, 19535, 19617, (94.6, 95.0)),
+                                              ("mus_musculus", 21872, 20267, 21089, (92.7, 96.4)),
+                                              ("rattus_norvegicus", 21416, 18144, 20530, (84.7, 95.9))):
+        r = d[sp]["resolver"]
+        assert (d[sp]["entries"], r["entries_in_default_view_before"], r["entries_in_default_view_after"]) == (entries, before, after)
+        assert (round(100 * before / entries, 1), round(100 * after / entries, 1)) == rates
+        assert r["every_other_row_unchanged"] and r["rows_match_this_tools_own_derivation"]
+        assert r["rows_after"] - r["rows_before"] == r["rows_added"]
+    added = {s: d[s]["resolver"]["entries_added"] for s in d if isinstance(d[s], dict)}
+    assert added == {"homo_sapiens": 119, "mus_musculus": 822, "rattus_norvegicus": 2386}
+    assert d["homo_sapiens"]["resolver"]["added_by_agreement"]["disagrees"] == 37
+    assert d["rattus_norvegicus"]["recovery"]["without_a_gene"] == 3272
+    for sp, same, disjoint in (("homo_sapiens", 99.2, 0), ("mus_musculus", 99.3, 1), ("rattus_norvegicus", 99.2, 22)):
+        g = d[sp]["calibration"]["gene_id"]
+        assert (round(100 * g["same"] / (g["entries"] - g["no_answer"]), 1), g["disjoint"]) == (same, disjoint)
+    c = json.loads((RESULTS / "residue_correspondence_check_ncbi-genes_e116.json").read_text(encoding="utf-8"))
+    landed = {k.split(" ")[0]: round(100 * (v["identical"] + v["substituted"]) / sum(v.values()), 1)
+              for k, v in c["outcomes"].items() if k.endswith("homolog")}
+    assert landed == {"homo_sapiens->mus_musculus": 83.9, "homo_sapiens->rattus_norvegicus": 78.9, "mus_musculus->homo_sapiens": 82.6,
+                      "mus_musculus->rattus_norvegicus": 73.2, "rattus_norvegicus->homo_sapiens": 81.2, "rattus_norvegicus->mus_musculus": 85.2}
+    assert c["round_trip"]["sampled"] == c["round_trip"]["returned"] == 625625
+    assert all(s["agrees"] for s in c["named_sites"]), "GSK3B S9 now maps to rat P18266 S9"
+    rat = c["target_genes_without_an_entry"]["rattus_norvegicus"]
+    assert (rat["genes_with_an_ortholog"], rat["without_an_entry"]) == (21274, 1598)
+
+
 if __name__ == "__main__":
     import traceback
 

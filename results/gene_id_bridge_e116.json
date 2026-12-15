@@ -1,0 +1,430 @@
+{
+  "release": "116",
+  "rattus_norvegicus": {
+    "resolver": {
+      "rows_before": 22394,
+      "rows_after": 24784,
+      "rows_added": 2390,
+      "every_other_row_unchanged": true,
+      "entries_added": 2386,
+      "entries_added_with_several_genes": 4,
+      "added_by_agreement": {
+        "silent": 2390
+      },
+      "disagreeing": [],
+      "entries_in_default_view_before": 18144,
+      "entries_in_default_view_after": 20530,
+      "rows_match_this_tools_own_derivation": true,
+      "gsk3b": [
+        "ENSRNOG00000002833 Gsk3b through NCBI Gene 84027"
+      ]
+    },
+    "database": "UP000002494_all_genecentric_2026_04_agingPTM-v10.xml",
+    "sha256": "02e0bf79e499877a69507b95a8cdb33982118ccfe224103b011b79af9e553963",
+    "entries": 21416,
+    "calibration": {
+      "known_entries": 13937,
+      "gene_id": {
+        "entries": 13937,
+        "no_answer": 3013,
+        "same": 10841,
+        "extra_genes": 19,
+        "fewer_genes": 40,
+        "overlapping": 2,
+        "disjoint": 22
+      },
+      "refseq": {
+        "entries": 13937,
+        "no_answer": 3073,
+        "same": 10790,
+        "extra_genes": 10,
+        "fewer_genes": 40,
+        "overlapping": 2,
+        "disjoint": 22
+      },
+      "both_routes_agree": {
+        "entries": 10852,
+        "no_answer": 0,
+        "same": 10778,
+        "extra_genes": 10,
+        "fewer_genes": 40,
+        "overlapping": 2,
+        "disjoint": 22
+      },
+      "gene_id_one_gene": {
+        "entries": 10894,
+        "no_answer": 0,
+        "same": 10835,
+        "extra_genes": 0,
+        "fewer_genes": 38,
+        "overlapping": 0,
+        "disjoint": 21
+      },
+      "gene_id_disjoint_examples": [
+        "M0RC99: known ENSRNOG00000062595; by GeneID ENSRNOG00000057056",
+        "O70596: known ENSRNOG00000021056; by GeneID ENSRNOG00000083583",
+        "P20816: known ENSRNOG00000079980; by GeneID ENSRNOG00000082592",
+        "P62278: known ENSRNOG00000090662; by GeneID ENSRNOG00000068955",
+        "Q6P791: known ENSRNOG00000004319; by GeneID ENSRNOG00000020016",
+        "Q712U5: known ENSRNOG00000023086; by GeneID ENSRNOG00000063103",
+        "Q9WUW8: known ENSRNOG00000065530; by GeneID ENSRNOG00000067413",
+        "P62271: known ENSRNOG00000033152; by GeneID ENSRNOG00000000471",
+        "P70709: known ENSRNOG00000085776; by GeneID ENSRNOG00000063957",
+        "Q642A5: known ENSRNOG00000004843; by GeneID ENSRNOG00000070688"
+      ],
+      "likeness_of_known_links": {
+        "pairs": 13879,
+        "gene_in_no_tree": 79,
+        "at_least_95": 13155,
+        "from_80_to_95": 530,
+        "from_50_to_80": 101,
+        "under_50": 14,
+        "lowest": [
+          "Q99PT0~ENSRNOG00000053814 0.00",
+          "Q6QDP7~ENSRNOG00000026705 0.01",
+          "P09810~ENSRNOG00000011488 0.01",
+          "G3V8T1~ENSRNOG00000061152 0.01",
+          "D3ZTX0~ENSRNOG00000042070 0.01",
+          "P15178~ENSRNOG00000003703 0.01",
+          "D3ZKU7~ENSRNOG00000007784 0.04",
+          "Q6MG14~ENSRNOG00000071251 0.04",
+          "D3ZXW3~ENSRNOG00000039949 0.04",
+          "Q5BK20~ENSRNOG00000024635 0.20",
+          "Q5PPP2~ENSRNOG00000031162 0.26",
+          "Q6P6S5~ENSRNOG00000001629 0.31"
+        ]
+      }
+    },
+    "recovery": {
+      "without_a_gene": 3272,
+      "by_outcome": {
+        "OffPrimaryOnly": 430,
+        "NotInSource": 2842
+      },
+      "carry_a_gene_id": 2455,
+      "carry_a_refseq_id": 2446,
+      "gene_id_gives_one_gene": 2382,
+      "gene_id_gives_several": 4,
+      "refseq_gives_one_gene": 2355,
+      "refseq_gives_several": 2,
+      "either": 2386,
+      "only_gene_id": 29,
+      "only_refseq": 0,
+      "both_same": 2356,
+      "both_overlap": 1,
+      "both_conflict": 0,
+      "likeness_gene_id": {
+        "pairs": 2390,
+        "gene_in_no_tree": 7,
+        "at_least_95": 2103,
+        "from_80_to_95": 216,
+        "from_50_to_80": 46,
+        "under_50": 18,
+        "lowest": [
+          "D3ZF42~ENSRNOG00000001616 0.00",
+          "P16261~ENSRNOG00000071263 0.01",
+          "Q924P2~ENSRNOG00000015437 0.01",
+          "Q5I0D1~ENSRNOG00000055236 0.01",
+          "Q4QQU7~ENSRNOG00000071336 0.01",
+          "Q62848~ENSRNOG00000043150 0.01",
+          "D4A1R8~ENSRNOG00000019723 0.01",
+          "P08753~ENSRNOG00000019738 0.02",
+          "O35878~ENSRNOG00000051792 0.02",
+          "P0C6T1~ENSRNOG00000047246 0.05",
+          "P36972~ENSRNOG00000014461 0.08",
+          "P11915~ENSRNOG00000011413 0.14"
+        ]
+      },
+      "likeness_refseq": {
+        "pairs": 2359,
+        "gene_in_no_tree": 1,
+        "at_least_95": 2085,
+        "from_80_to_95": 213,
+        "from_50_to_80": 44,
+        "under_50": 16,
+        "lowest": [
+          "D3ZF42~ENSRNOG00000001616 0.00",
+          "Q924P2~ENSRNOG00000015437 0.01",
+          "Q5I0D1~ENSRNOG00000055236 0.01",
+          "Q4QQU7~ENSRNOG00000071336 0.01",
+          "Q62848~ENSRNOG00000043150 0.01",
+          "D4A1R8~ENSRNOG00000019723 0.01",
+          "P08753~ENSRNOG00000019738 0.02",
+          "O35878~ENSRNOG00000051792 0.02",
+          "P0C6T1~ENSRNOG00000047246 0.05",
+          "P36972~ENSRNOG00000014461 0.08",
+          "P11915~ENSRNOG00000011413 0.14",
+          "Q6J2U6~ENSRNOG00000060821 0.15"
+        ]
+      },
+      "ortholog_genes_without_an_entry": 4039,
+      "of_which_gene_id_fills": 2327,
+      "of_which_refseq_fills": 2306,
+      "of_which_either_fills": 2327,
+      "gene_already_has_another_entry": 21
+    }
+  },
+  "mus_musculus": {
+    "resolver": {
+      "rows_before": 22376,
+      "rows_after": 23199,
+      "rows_added": 823,
+      "every_other_row_unchanged": true,
+      "entries_added": 822,
+      "entries_added_with_several_genes": 1,
+      "added_by_agreement": {
+        "silent": 823
+      },
+      "disagreeing": [],
+      "entries_in_default_view_before": 20267,
+      "entries_in_default_view_after": 21089,
+      "rows_match_this_tools_own_derivation": true,
+      "gsk3b": []
+    },
+    "database": "UP000000589_all_genecentric_2026_04_agingPTM-v10.xml",
+    "sha256": "a7cc243cd2f996da80c76f4c02f9d2713578bbc018c5a417b13614ceeb2c7cb1",
+    "entries": 21872,
+    "calibration": {
+      "known_entries": 18798,
+      "gene_id": {
+        "entries": 18798,
+        "no_answer": 1100,
+        "same": 17569,
+        "extra_genes": 31,
+        "fewer_genes": 96,
+        "overlapping": 1,
+        "disjoint": 1
+      },
+      "refseq": {
+        "entries": 18798,
+        "no_answer": 1102,
+        "same": 17580,
+        "extra_genes": 10,
+        "fewer_genes": 102,
+        "overlapping": 1,
+        "disjoint": 3
+      },
+      "both_routes_agree": {
+        "entries": 17654,
+        "no_answer": 0,
+        "same": 17552,
+        "extra_genes": 10,
+        "fewer_genes": 91,
+        "overlapping": 0,
+        "disjoint": 1
+      },
+      "gene_id_one_gene": {
+        "entries": 17574,
+        "no_answer": 0,
+        "same": 17487,
+        "extra_genes": 0,
+        "fewer_genes": 86,
+        "overlapping": 0,
+        "disjoint": 1
+      },
+      "gene_id_disjoint_examples": [
+        "Q9Z1X0: known ENSMUSG00000073877,ENSMUSG00000096826; by GeneID ENSMUSG00000073888"
+      ],
+      "likeness_of_known_links": {
+        "pairs": 18567,
+        "gene_in_no_tree": 35,
+        "at_least_95": 18184,
+        "from_80_to_95": 243,
+        "from_50_to_80": 91,
+        "under_50": 14,
+        "lowest": [
+          "Q9JM62~ENSMUSG00000035504 0.01",
+          "Q64364~ENSMUSG00000044303 0.02",
+          "Q80X45~ENSMUSG00000068732 0.03",
+          "P0DP99~ENSMUSG00000073155 0.09",
+          "Q8VCP8~ENSMUSG00000078941 0.09",
+          "Q8C5Y2~ENSMUSG00000056509 0.28",
+          "A0A9L6KDW7~ENSMUSG00000120166 0.32",
+          "Q6ZPI3~ENSMUSG00000025019 0.37",
+          "P58686~ENSMUSG00000039195 0.39",
+          "Q9DBZ1~ENSMUSG00000019975 0.40",
+          "Q3TXT3~ENSMUSG00000038544 0.47",
+          "Q9CQI6~ENSMUSG00000031827 0.47"
+        ]
+      }
+    },
+    "recovery": {
+      "without_a_gene": 1605,
+      "by_outcome": {
+        "NotInSource": 1601,
+        "OffPrimaryOnly": 4
+      },
+      "carry_a_gene_id": 851,
+      "carry_a_refseq_id": 854,
+      "gene_id_gives_one_gene": 821,
+      "gene_id_gives_several": 1,
+      "refseq_gives_one_gene": 805,
+      "refseq_gives_several": 1,
+      "either": 825,
+      "only_gene_id": 19,
+      "only_refseq": 3,
+      "both_same": 803,
+      "both_overlap": 0,
+      "both_conflict": 0,
+      "likeness_gene_id": {
+        "pairs": 823,
+        "gene_in_no_tree": 5,
+        "at_least_95": 785,
+        "from_80_to_95": 24,
+        "from_50_to_80": 6,
+        "under_50": 3,
+        "lowest": [
+          "Q3SYP2~ENSMUSG00000062478 0.28",
+          "O70558~ENSMUSG00000046203 0.37",
+          "P31482~ENSMUSG00000058908 0.47"
+        ]
+      },
+      "likeness_refseq": {
+        "pairs": 807,
+        "gene_in_no_tree": 0,
+        "at_least_95": 781,
+        "from_80_to_95": 23,
+        "from_50_to_80": 3,
+        "under_50": 0,
+        "lowest": []
+      },
+      "ortholog_genes_without_an_entry": 1452,
+      "of_which_gene_id_fills": 806,
+      "of_which_refseq_fills": 797,
+      "of_which_either_fills": 809,
+      "gene_already_has_another_entry": 4
+    }
+  },
+  "homo_sapiens": {
+    "resolver": {
+      "rows_before": 21140,
+      "rows_after": 21262,
+      "rows_added": 122,
+      "every_other_row_unchanged": true,
+      "entries_added": 119,
+      "entries_added_with_several_genes": 3,
+      "added_by_agreement": {
+        "disagrees": 37,
+        "silent": 85
+      },
+      "disagreeing": [
+        "A6NDB9 OffPrimaryOnly ENSG00000187867 PALM3; Ensembl\u0027s xref: ENSG00000288318",
+        "K9M1U5 OffPrimaryOnly ENSG00000272395 IFNL4; Ensembl\u0027s xref: ENSG00000292250",
+        "O43826 OffPrimaryOnly ENSG00000137700 SLC37A4; Ensembl\u0027s xref: ENSG00000281500",
+        "O75478 OffPrimaryOnly ENSG00000276234 TADA2A; Ensembl\u0027s xref: ENSG00000277104",
+        "P01920 OffPrimaryOnly ENSG00000179344 HLA-DQB1; Ensembl\u0027s xref: ENSG00000225824,ENSG00000231286,ENSG00000233209",
+        "P20848 OffPrimaryOnly ENSG00000258597 SERPINA2; Ensembl\u0027s xref: ENSG00000274821",
+        "P43632 OffPrimaryOnly ENSG00000221957 KIR2DS4; Ensembl\u0027s xref: ENSG00000274406,ENSG00000274947,ENSG00000274957,ENSG00000275353",
+        "Q29983 OffPrimaryOnly ENSG00000204520 MICA; Ensembl\u0027s xref: ENSG00000183214,ENSG00000235233"
+      ],
+      "entries_in_default_view_before": 19535,
+      "entries_in_default_view_after": 19617,
+      "rows_match_this_tools_own_derivation": true,
+      "gsk3b": []
+    },
+    "database": "UP000005640_all_genecentric_2026_04_agingPTM-v10.xml",
+    "sha256": "79c37c81dd43fba96be96e45afbd4f9c0b63587107c6f4f5ae2afe65d01e2c38",
+    "entries": 20652,
+    "calibration": {
+      "known_entries": 19494,
+      "gene_id": {
+        "entries": 19494,
+        "no_answer": 490,
+        "same": 18853,
+        "extra_genes": 147,
+        "fewer_genes": 4,
+        "overlapping": 0,
+        "disjoint": 0
+      },
+      "refseq": {
+        "entries": 19494,
+        "no_answer": 488,
+        "same": 18942,
+        "extra_genes": 59,
+        "fewer_genes": 4,
+        "overlapping": 0,
+        "disjoint": 1
+      },
+      "both_routes_agree": {
+        "entries": 18897,
+        "no_answer": 0,
+        "same": 18844,
+        "extra_genes": 49,
+        "fewer_genes": 4,
+        "overlapping": 0,
+        "disjoint": 0
+      },
+      "gene_id_one_gene": {
+        "entries": 18794,
+        "no_answer": 0,
+        "same": 18790,
+        "extra_genes": 0,
+        "fewer_genes": 4,
+        "overlapping": 0,
+        "disjoint": 0
+      },
+      "gene_id_disjoint_examples": [],
+      "likeness_of_known_links": {
+        "pairs": 19423,
+        "gene_in_no_tree": 127,
+        "at_least_95": 19114,
+        "from_80_to_95": 139,
+        "from_50_to_80": 36,
+        "under_50": 7,
+        "lowest": [
+          "Q6ZVN7~ENSG00000127922 0.11",
+          "Q96PG8~ENSG00000105327 0.21",
+          "A0A5F9ZHS0~ENSG00000285976 0.39",
+          "Q70UQ0~ENSG00000166130 0.39",
+          "Q96JN0~ENSG00000196233 0.40",
+          "Q96PG1~ENSG00000214787 0.47",
+          "Q32MZ4~ENSG00000124831 0.48"
+        ]
+      }
+    },
+    "recovery": {
+      "without_a_gene": 1117,
+      "by_outcome": {
+        "NotInSource": 959,
+        "OffPrimaryOnly": 158
+      },
+      "carry_a_gene_id": 152,
+      "carry_a_refseq_id": 151,
+      "gene_id_gives_one_gene": 116,
+      "gene_id_gives_several": 3,
+      "refseq_gives_one_gene": 89,
+      "refseq_gives_several": 3,
+      "either": 120,
+      "only_gene_id": 28,
+      "only_refseq": 1,
+      "both_same": 91,
+      "both_overlap": 0,
+      "both_conflict": 0,
+      "likeness_gene_id": {
+        "pairs": 122,
+        "gene_in_no_tree": 3,
+        "at_least_95": 104,
+        "from_80_to_95": 7,
+        "from_50_to_80": 7,
+        "under_50": 1,
+        "lowest": [
+          "K9M1U5~ENSG00000272395 0.35"
+        ]
+      },
+      "likeness_refseq": {
+        "pairs": 95,
+        "gene_in_no_tree": 0,
+        "at_least_95": 89,
+        "from_80_to_95": 4,
+        "from_50_to_80": 2,
+        "under_50": 0,
+        "lowest": []
+      },
+      "ortholog_genes_without_an_entry": 144,
+      "of_which_gene_id_fills": 87,
+      "of_which_refseq_fills": 71,
+      "of_which_either_fills": 88,
+      "gene_already_has_another_entry": 8
+    }
+  }
+}

@@ -29,7 +29,12 @@ Say($"alignment, {msa.Count} proteins");
 var databases = new List<object>();
 var proteomes = species.Select(s =>
 {
-    var resolver = new EnsemblGeneResolver(sets[s], EnsemblXrefTable.Load(Directory.GetFiles(compara, $"{Stem(s)}.*.{release}.uniprot.tsv.gz").Single()));
+    var xrefs = EnsemblXrefTable.Load(Directory.GetFiles(compara, $"{Stem(s)}.*.{release}.uniprot.tsv.gz").Single());
+#if NCBI_GENES
+    var resolver = new EnsemblGeneResolver(sets[s], xrefs, EnsemblXrefTable.Load(Directory.GetFiles(compara, $"{Stem(s)}.*.{release}.entrez.tsv.gz").Single()));
+#else
+    var resolver = new EnsemblGeneResolver(sets[s], xrefs);
+#endif
     return CorrespondenceProteome.Build(s, resolver, specs[s].Select(xml =>
     {
         string sha = Sha(xml);

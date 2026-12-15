@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Measures whether NCBI Gene and RefSeq ids can link UniProt entries to Ensembl genes where no direct link exists. Builds against
+       the builder's worktree (code/mzLib-ncbi-gene-links, see code/PINNED.md). -->
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><Nullable>disable</Nullable><ServerGarbageCollection>true</ServerGarbageCollection></PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\..\code\mzLib-ncbi-gene-links\mzLib\UsefulProteomicsDatabases\UsefulProteomicsDatabases.csproj" /></ItemGroup>
+</Project>

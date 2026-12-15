@@ -1,6 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Runs the residue mapper over whole databases and checks it against evidence it did not produce. Builds against
        the builder's worktree (code/mzLib-residue-correspondence, see code/PINNED.md). -->
-  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><Nullable>disable</Nullable><ServerGarbageCollection>true</ServerGarbageCollection></PropertyGroup>
-  <ItemGroup><ProjectReference Include="..\..\code\mzLib-residue-correspondence\mzLib\UsefulProteomicsDatabases\UsefulProteomicsDatabases.csproj" /></ItemGroup>
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><Nullable>disable</Nullable><ServerGarbageCollection>true</ServerGarbageCollection>
+    <!-- -p:MzLibTree=<dir> -p:NcbiGenes=true checks the mapper with the resolver's NCBI Gene table, from a tree that has both. -->
+    <MzLibTree Condition="'$(MzLibTree)' == ''">..\..\code\mzLib-residue-correspondence</MzLibTree>
+    <DefineConstants Condition="'$(NcbiGenes)' == 'true'">$(DefineConstants);NCBI_GENES</DefineConstants></PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(MzLibTree)\mzLib\UsefulProteomicsDatabases\UsefulProteomicsDatabases.csproj" /></ItemGroup>
 </Project>
