@@ -668,3 +668,10 @@ The user chose to start the residue builder.
   definition's amendments, and asks LOGS-P9.
 
 Claims 41/41, contracts 10/10, resolver 21/21.
+
+**Later the same day: "why don't you fix the rat".** Rat GSK3B carries NCBI Gene 84027, and Ensembl links 84027 to the right
+gene in a file pinned since the first day. `tools/GeneIdBridge` calibrated the route on entries with a known gene (the same
+genes for 99.2 to 99.3% of those it answers) before counting what it recovers: 2,386 of 3,272 rat entries, 822 mouse, 119
+human. Written as an optional third table of `EnsemblGeneResolver` (mzLib #1673, `DEF-GENE-RESOLUTION v3`). mzLib's own
+resolver leaves every v2 row unchanged. With both branches built together, GSK3B S9 maps to rat S9, and human to rat rows that
+land on a residue go from 68.2% to 78.9%. PXReprise 027, aging 027 and ptmQtl 015 sent. Claims 42/42.

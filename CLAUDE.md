@@ -149,6 +149,9 @@ This folder is a `/project`-managed research project. **You are de facto working
     Set `MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'` before running `tools/ResidueLegs` or `tools/CheckResidueCorrespondence`.
 41. **An entry can be in the database and still not be a target.** `target_gene_not_in_database` also covers entries that
     nothing links to a gene (rat GSK3B, `P18266`). It is a gene-resolution gap, not a missing protein.
+42. **Calibrate a new link route on entries whose answer is already known, before counting what it recovers.** NCBI Gene
+    ids were tried after exact sequence (1 gene) and gene names (labels only). 99.2% agreement on 10,924 known rat entries
+    is what made the 2,386 recovered ones believable (`tools/GeneIdBridge`).
 
 ## Running things
 
@@ -161,9 +164,10 @@ python -m logs_orthology.resolve --reference          # -> results/resolution_hu
 python -m logs_orthology.resolve --accessions ids.tsv # accession[<TAB>contaminant] per line
 python tests/test_contracts.py         # 10 contract tests
 python tests/test_resolve.py           # 21 resolver contracts (last one reconciles on real data)
-python tests/test_reported_claims.py   # 41 claims already sent to a partner
+python tests/test_reported_claims.py   # 42 claims already sent to a partner
 dotnet run --project tools/ResidueLegs -c Release -- <out.json> <trees> <aa.fasta.gz> <sp>=<genes>,<xref>,<db.xml>... ...   # UniProt vs Ensembl copies within a gene
 dotnet run --project tools/CheckResidueCorrespondence -c Release -- <out.json> 116 data/compara results/gene_sets <sites.tsv> <sp>=<db.xml>,... ...   # the mapper over whole proteomes (~7 min)
+dotnet run --project tools/GeneIdBridge -c Release -- <out.json> 116 data/compara results/gene_sets <sp>=<db.xml> ...   # the NCBI Gene route (v3), calibrated and counted
 python -m logs_orthology.manifest       # -> results/resolver_inputs_e116.{json,md}
 dotnet run --project tools/BuildGeneSet -c Release -- <gtf.gz> results/gene_sets/<Species>.116.genes.tsv.gz
 dotnet run --project tools/BuildOrthologySnapshot -c Release -- 116 data/compara results/gene_sets snapshots/compara-116 homo_sapiens mus_musculus rattus_norvegicus   # out dir "-" = check only

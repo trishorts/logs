@@ -472,6 +472,13 @@ decisions:
       carried over only inside an ungapped run of 5 or more identical residues, measured on 8,020 differing entries
       (results/residue_legs_e116.json). Residues and relationship types are inputs; DEF-RESIDUE-CORRESPONDENCE v1 amended.
 
+  - date: 2026-12-15
+    text: >-
+      GENE RESOLUTION V3 (user: "fix the rat"). An entry that neither UniProt nor Ensembl's UniProt xref links to a gene of
+      the set is linked through its NCBI Gene id and Ensembl's entrez xref (source = ncbi_gene). Direct links are never
+      second-guessed, gene names are not used, RefSeq adds almost nothing and is left out, and the default view's filter is
+      unchanged, so 37 human rows that Ensembl links only to ALT copies stay outside it. mzLib #1673.
+
 gaps:
   - >-
     LOGS-D1 CLOSED (dataRepo 019/020: pyMzLib 0.2.0 identical to our reference for all three species)
@@ -590,10 +597,9 @@ gaps:
     misses are 874 (5.4%) and 1,057 (6.5%), as its body says (results/catalog_orthologs_4e486c3dcf0aa01c.md:
     only_orthology + symbol_subset_of_orthologs). Send a correction as 026 to aging once the user says yes.
   - >-
-    RAT TARGETS WITHOUT A GENE LINK (2026-12-15). 3,920 of 21,274 rat genes with an ortholog have no entry that resolves
-    to them, so 17-19% of rows mapped to rat end at target_gene_not_in_database. About three quarters of those genes share
-    a name with an unlinked entry on the v3 database; exact sequence would recover 1. A remedy changes
-    DEF-GENE-RESOLUTION, so it needs the user's decision. Told ptmQtl (014).
+    RAT TARGETS WITHOUT A GENE LINK (2026-12-15). 3,920 of 21,274 rat genes with an ortholog had no entry that resolves to
+    them. FIX IN REVIEW: mzLib #1673 (DEF-GENE-RESOLUTION v3, through NCBI Gene ids) brings that to 1,598. It takes effect
+    only after merge, an mzLib release, PXReprise passing the .entrez.tsv.gz as a third input, and a new resolution run.
   - >-
     PROTEIN_GENES LACKS ensembl_xref_agreement (2026-12-15): PXReprise 026, LOGS-X1 (they add it, or we open the PR).
   - >-
@@ -668,6 +674,13 @@ repos:
     base_clone: 'E:\GitClones\mzLib'
     pinned: 2076ed0a7a022adc49b0ba07a30ce369c2928d94
     pr: "https://github.com/smith-chem-wisc/mzLib/pull/1672 (OPEN 2026-12-15; board #19 In review; ResidueCorrespondenceMapper)"
+
+  - name: mzLib
+    worktree: code/mzLib-ncbi-gene-links
+    branch: feat/ncbi-gene-links
+    base_clone: 'E:\GitClones\mzLib'
+    pinned: 1ba69d23c765f821a8e9e563d88636d4e179cfd6
+    pr: "https://github.com/smith-chem-wisc/mzLib/pull/1673 (OPEN 2026-12-15; board #19 In review; NCBI Gene route, DEF-GENE-RESOLUTION v3)"
 
 github:
   remote: "https://github.com/trishorts/logs"
