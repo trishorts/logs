@@ -321,6 +321,24 @@ reviewed agingPTM-v2 (`7eee5e64…`) holds the same proteins as its base `fb52de
 PXReprise reports the same for canonical agingPTM-v4 to v8 against v3 (their 011, 015, 016). Under this key,
 they add no rows.
 
+**Amended 2026-12-15, while the mapper was written (no row delivered yet, so it stays v1; sent to ptmQtl in 014).**
+mzLib's `ResidueCorrespondenceMapper` follows this text. What changed:
+- **Genes come from `DEF-GENE-RESOLUTION v2`'s default view** (agrees or silent), as ptmQtl 013 asked, not v1's agrees
+  view. When two databases hold the same protein and link different genes, every gene is used.
+- **"Differ" inside one gene now has a rule** (legs 1 and 3, and the `isoform` edge). A residue is carried over only
+  when it is the same amino acid in both sequences and sits in an ungapped run of at least **5** such residues. A
+  global alignment also pairs two unrelated exons, and some of those pairs match by chance. The run length was measured
+  (`tools/ResidueLegs`, `results/residue_legs_e116.json`). `aligner` carries it (`...;identical-run=5`).
+- **Four columns added,** because a refusal could not say what the text promised: `species`, `target_species` (which
+  species had no homolog), `resolution_outcome` (for `gene_not_resolved`) and `pair_status` (for `no_homolog`).
+- **Every source residue gets at least one row for every target species,** whatever the outcome.
+- **Residues and relationship types are inputs.** Every residue along every ortholog row would be about 81 million rows
+  gene to gene, and `other_paralog` would add 660 million that can only be `no_shared_alignment`. The default is the
+  three ortholog types; paralogs are followed when asked for.
+- **A target is a database entry,** isoform entries included, never a sequence-variant proteoform.
+- **An isoform whose canonical entry no database holds** is `target_gene_not_in_database`. None of the 176 isoform
+  entries in aging's agingPTM-v10 files is such a case.
+
 **Status:** proposed 2026-10-05 and sent to ptmQtl (007) before anything was built, as 005 promised.
 On 2026-10-06 `/oracle mzLib` ran (`design/ORACLE_residue_correspondence.md`: no aligner and no MSA
 reader in mzLib), and the two building blocks were written:
@@ -418,13 +436,16 @@ are carried, so a consumer can see which leg failed.
 
 | column | meaning |
 |---|---|
-| `accession`, `sequence_sha256`, `position`, `residue` | the source residue (the key, plus the residue read from the sequence) |
+| `species`, `accession`, `sequence_sha256`, `position`, `residue` | the source residue (the key, plus its species and the residue read from the sequence) |
 | `window` | the source residue's 15-residue window (above) |
 | `edge_kind` | `homolog`, `isoform` or `variant` |
+| `target_species` | on every row, so a refusal says which species it is about |
 | `target_accession`, `target_sequence_sha256` | the target entry, keyed the same way; its files are in the membership table |
 | `target_position`, `target_residue` | null exactly when `outcome` is a refusal |
 | `outcome` | exactly one value (below) |
-| `gene_id`, `target_gene_id` | the genes, from `DEF-GENE-RESOLUTION` rows under the agrees view |
+| `resolution_outcome` | `gene_not_resolved` rows: the gene resolution's own outcome |
+| `pair_status` | `no_homolog` rows between two species: the store's status of the source gene in the target species |
+| `gene_id`, `target_gene_id` | `homolog` rows only: the genes, from `DEF-GENE-RESOLUTION v2` rows under its default view |
 | `homology_id`, `relationship_type`, `orthology_snapshot_id` | `homolog` rows only: the store row, verbatim, and the snapshot it came from |
 | `ensembl_protein`, `ensembl_position`, `target_ensembl_protein`, `target_ensembl_position` | `homolog` rows only: legs 1 and 2, null after the leg that failed |
 | `msa_sha256` | the Compara alignment file's sha256 (`homolog` rows) |
@@ -439,13 +460,13 @@ are carried, so a consumer can see which leg failed.
 | `substituted` | aligned, and the residue differs (S to T, say). Whether that conserves the site is ptmQtl's call, not ours |
 | `residue_mismatch` | the residue the caller supplied is not at that position in the source entry. The coordinates are wrong, so nothing is mapped |
 | `position_out_of_range` | the position is beyond the source sequence |
-| `gene_not_resolved` | the source accession has no gene in the agrees view; the resolution's own `outcome` is carried |
+| `gene_not_resolved` | the source accession has no gene in v2's default view; the resolution's own `outcome` is carried |
 | `no_homolog` | the store holds no row of the requested kind between the genes; the store's `pair_status` is carried |
-| `not_on_ensembl_protein` | leg 1: the residue sits where the UniProt entry and G's Ensembl protein differ |
+| `not_on_ensembl_protein` | leg 1: the residue sits where the UniProt entry and G's Ensembl protein differ (not in an identical run of 5 or more) |
 | `no_shared_alignment` | leg 2: the store relates G and H, but their proteins are in different Compara alignments (different gene trees), so no column joins them. Always true of `other_paralog`; true of 760 ortholog rows in 116 |
 | `gap_in_target` | leg 2: the alignment column is a gap in H's protein |
-| `not_on_target_entry` | leg 3: H's Ensembl residue has no counterpart in that UniProt entry |
-| `target_gene_not_in_database` | H has no entry in any of the target species' files under the rule above |
+| `not_on_target_entry` | leg 3: H's Ensembl residue has no counterpart in that UniProt entry (the same rule as leg 1) |
+| `target_gene_not_in_database` | no entry in the target species' files resolves to H. The protein may be there unlinked (rat GSK3B, `P18266`: neither UniProt nor Ensembl 116 links it to a gene); on an `isoform` edge, no file holds the canonical entry |
 | `isoform_specific` | an `isoform` edge: the residue is in a region the canonical entry does not have (fibronectin EDA/EDB/IIICS, lamin C's C-terminus) |
 | `variant_changed_span` | a `variant` edge: the residue is inside the changed span of an indel |
 
