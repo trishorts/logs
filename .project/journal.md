@@ -682,3 +682,6 @@ benchmark showed `Optimal` about 11 times faster for a file about half as large 
 with the in-memory run on every count (`logs_orthology.residue_table_check`). That check's own first timing was wrong: DuckDB
 sampled before the filter. ptmQtl 016 recommends every residue. The aging summary was corrected and reissued for the user.
 Claims 43/43.
+
+**At close:** the user chose Zenodo for the residue table and asked us to ask predictSpectra how they did it (their 001 from us,
+LOGS-Z1). Their notes already show the pattern: the project writes the record and the checksums, and the owner uploads.

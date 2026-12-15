@@ -479,6 +479,12 @@ decisions:
       second-guessed, gene names are not used, RefSeq adds almost nothing and is left out, and the default view's filter is
       unchanged, so 37 human rows that Ensembl links only to ALT copies stay outside it. mzLib #1673.
 
+  - date: 2026-12-15
+    text: >-
+      THE RESIDUE TABLE GOES ON ZENODO (user: "i suggest zenodo. we did that for predictSpectra"). The user uploads it from
+      their own account; we prepare the record's text and checksums, following predictSpectra's design/zenodo_m13.md. Nothing is
+      deposited before mzLib #1672, #1673 and the table writer are merged.
+
 gaps:
   - >-
     LOGS-D1 CLOSED (dataRepo 019/020: pyMzLib 0.2.0 identical to our reference for all three species)
@@ -604,7 +610,7 @@ gaps:
     PROTEIN_GENES LACKS ensembl_xref_agreement (2026-12-15): PXReprise 026, LOGS-X1 (they add it, or we open the PR).
   - >-
     RESIDUE TABLE SCOPE AND HOSTING (2026-12-15): LOGS-P9 to ptmQtl, every residue (recommended in 016: 359 MB) or only
-    supplied sites. Hosting of the first real table is not decided. The writer (trishorts/mzLib#42) names only the UniProt xref
+    supplied sites. HOSTING DECIDED (user, 2026-12-15): Zenodo. How-to asked of predictSpectra (LOGS-Z1). The writer (trishorts/mzLib#42) names only the UniProt xref
     in its id and manifest, so it must add #1673's NCBI Gene table before a v3 build.
 
 skip_log:

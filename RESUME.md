@@ -129,16 +129,18 @@ Each of these cost real time on 2026-09-22.
 
 ## Where it stands (2026-12-15)
 
-**Pick up at:** run the thread inbox (LOGS-P9: which residues the first table covers; we recommended every residue. LOGS-X1:
-who adds a catalog column). Then check the two upstream PRs below. Nothing more can be built on the residue table until #1672
+**Pick up at:** run the thread inbox. Three answers are due: LOGS-Z1 (predictSpectra: how they published on Zenodo), LOGS-P9
+(ptmQtl: which residues the first table covers; we recommended every residue) and LOGS-X1 (PXReprise: who adds a catalog
+column). With LOGS-Z1's answer, write `design/zenodo_residue_table.md` with the user (the record's text, as predictSpectra's
+`design/zenodo_m13.md` does for its weights). Then check the two upstream PRs below. Nothing more can be built on the residue table until #1672
 merges. When it does:
 - rebase the writer (`git rebase --onto smith/master 2076ed0a7` in `code/mzLib-residue-table`) and open it upstream, with both
   labels, the six referees and board #19;
 - once #1673 is in too, add its NCBI Gene table to the writer's table id and manifest (they name only the UniProt xref), pass it
   in `tools/BuildResidueCorrespondence`, and build the first real table. `snapshots/residues-116-trial` is a trial without the
   rat fix, and must not be delivered;
-- check any table with `python -m logs_orthology.residue_table_check`. Ask the user how it is hosted (the orthology snapshot is
-  a GitHub release; this one is 359 MB), then tell ptmQtl, aging and PXReprise.
+- check any table with `python -m logs_orthology.residue_table_check`. **It is hosted on Zenodo** (user, 2026-12-15), uploaded
+  by the user from their own account. Then tell ptmQtl, aging and PXReprise the DOI.
 
 Then **the pyMzLib bridge for v2**, which is blocked: pyMzLib's bump PRs #111, #112 and #113 (mzLib 1.0.598, 1.0.600,
 1.0.601) all fail to compile at `pkg/bridge/PtmQtl.cs:569` (`bool?` to `bool`), which is ptmQtl's verb, not ours. Once a
@@ -201,6 +203,9 @@ python -m logs_orthology.catalog_bridge_review <catalog.duckdb>    # PXReprise #
 
 **Decided, do not re-open:**
 
+- **The residue table is published on Zenodo (user, 2026-12-15),** as predictSpectra did with its model weights. The user
+  uploads it from their own account; we prepare the record's text and the checksums. The orthology snapshot stays a GitHub
+  release, with a Zenodo DOI once it is cited (2026-09-28).
 - **Where code lives (user; made in PXReprise's session 2026-11-19, confirmed here 2026-12-15).** Library code goes to
   mzLib. Code that runs in the pipeline or the catalog (the snapshot and gene-set builders, catalog views and checks) goes
   to smith-chem-wisc/PXReprise by PR on board #29. logs keeps the definitions, its oracle and check tools, results and
@@ -299,7 +304,7 @@ python tests/test_contracts.py          # 10 contract tests
 - `DEFINITIONS.md` — our definition ids (charter S4): `logs:DEF-GENE-RESOLUTION v1` and `v2` (shipped in mzLib 1.0.598), `logs:DEF-ORTHOLOGY v1` (the store, published with its file contract) and `logs:DEF-RESIDUE-CORRESPONDENCE v1` (proposed, being built, 13 outcomes).
 - `ORACLE_residue_correspondence.md` — the 2026-10-06 `/oracle mzLib` verdict for the aligner and the Compara reader, and the conventions they match.
 - `threads/OWNERSHIP.md` — capability ownership; both inception collisions closed.
-- `threads/dataRepo/`, `threads/aging/`, `threads/ptmQtl/`, `threads/pride/`, `threads/PXReprise/` — correspondence (public since 2026-09-28; PXReprise since 2026-10-07). `threads/MSL/` and `threads/ProteaseGuruUpdate/` hold one notice each, nothing owed.
+- `threads/dataRepo/`, `threads/aging/`, `threads/ptmQtl/`, `threads/pride/`, `threads/PXReprise/`, `threads/predictSpectra/` — correspondence (public since 2026-09-28; PXReprise since 2026-10-07, predictSpectra since 2026-12-15). `threads/MSL/` and `threads/ProteaseGuruUpdate/` hold one notice each, nothing owed.
 - `NOTE_FROM_USER_2026-10-21_github-actions-minutes.md` — the user's note that trishorts's private-repo Actions minutes ran low in October; logs is public and has no workflows, so nothing to do here.
 - `NOTE_FROM_CodeReview_2026-10-06_alexsol-review-fixes.md` — a sweep note that Alexander-Sol's 2026-10-06 reviews of #1382 and #1428 were addressed (already in the journal; kept as the cross-session signal).
 - Outside `design/`: `LICENSING.md` says which license covers what.
@@ -312,9 +317,9 @@ python tests/test_contracts.py          # 10 contract tests
 
 | | |
 |---|---|
-| Commits | 188 |
+| Commits | 193 |
 | Sync | [`trishorts/logs`](https://github.com/trishorts/logs) |
-| Locked decisions | 58 |
+| Locked decisions | 59 |
 | Open gaps | 15 |
 | Gate items skipped | 2 |
 
