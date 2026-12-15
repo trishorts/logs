@@ -631,6 +631,11 @@ skip_log:
       merging. It establishes the typed-view-over-DatabaseReferences idiom and writing a second
       mechanism independently is the duplication the oracle exists to prevent. Waiting is the
       decision, not an oversight.
+  - date: 2026-12-15
+    item: mzLib's full test suite was not run locally for #1672, #1673 and trishorts/mzLib#42
+    reason: >-
+      Only the related classes were run (197, 301 and 204 tests). Upstream CI runs the whole suite and passed on #1672 and
+      #1673. #42 is a fork draft, so check its CI when it is opened upstream.
 
 repos:
   - name: mzLib

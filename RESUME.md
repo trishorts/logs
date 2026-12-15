@@ -170,28 +170,14 @@ bump merges:
 - **aging 026 corrected 025:** a gene name misses Compara's partners for 965 (5.9%, mouse) and 1,225 (7.5%, rat) of
   16,306 human accessions. 025's title and its 874 / 1,057 were both wrong.
 - **The code-home rule is confirmed** (below), and PXReprise #26 is merged and released.
-
 - **Rat's missing gene links have a fix in review:** mzLib #1673, `DEF-GENE-RESOLUTION v3`. An entry no direct source links
   gets its gene through its NCBI Gene id. Rat entries with a gene go from 84.7% to 95.9% on agingPTM-v10
   (`results/gene_id_bridge_e116.json`), and human to rat residue rows that land from 68.2% to 78.9%
   (`results/residue_correspondence_check_ncbi-genes_e116.json`). Told PXReprise and aging (027) and ptmQtl (015).
-
 - **The residue table writer is written,** and a whole-proteome trial is 85,974,807 rows in 359 MB, 13 minutes to build
   (`results/residue_table_check_e116.json`). ptmQtl told in 016.
 - **The aging executive summary is corrected** (`results/executive_summary_aging_2026-12-15.pdf`, not committed; it replaces the
   2026-11-19 one, whose 5.4% and 6.5% were wrong).
-
-**Done since 2026-11-10** (the story is in `.project/journal.md`, 2026-11-19):
-- **`DEF-GENE-RESOLUTION v2` shipped:** #1578 merged 2026-11-12, in mzLib 1.0.598. dataRepo built it (035, 036;
-  LOGS-D5 closed) and its 41 v2 artefacts equal our rows on every column (037, `results/store_diff_v2_*.md`).
-- **dataRepo calls mzLib's resolver directly** since datarepo 1.0.0, not pyMzLib (035).
-- **PXR-O12 and PXR-O13 answered** (020): the catalog already holds our orthology (artefact `0fe30fe8d4edc728`), the
-  join takes milliseconds, and a gene symbol gives Compara's partners for 80.6% (mouse) and 67.7% (rat) of human
-  accessions (`results/catalog_orthologs_4e486c3dcf0aa01c.md`). Our comments are posted on PXReprise #24 and #25.
-- **PXR-O14 closed** (023, 024): #26's served `protein_orthologs` equals our independent recomputation, 180,930 rows
-  (`results/catalog_bridge_review_36759593b29db341.md`).
-- **LOGS-P8 answered** (ptmQtl 013): no date; build the residue builder after v2.
-- **aging 025:** v2 shipped; the gene-name pairing measured.
 
 **The catalog tools** (a peer's catalog is opened read-only and recorded by file name only):
 ```powershell
@@ -256,7 +242,8 @@ python -m logs_orthology.catalog_bridge_review <catalog.duckdb>    # PXReprise #
 **Open, and your call:**
 
 - **The aging summaries** (`results/executive_summary_aging_2026-12-15.pdf`, and the superseded 2026-11-19 one) are untracked.
-  Commit the new one only if you want it public.
+  Commit the new one only if you want it public. Its script is `.project/attic/exec_summary_2026-12-15.py`
+  (gitignored; run it with the output path).
 - The occupancy-manuscript findings have not been sent to Peter. mzLib #1337 **merged** on
   2026-09-23 and is in 1.0.592. The CNBr limit is documented as a non-goal, not guarded in code.
 - The `go` thread was dropped: its only content was the #1336 stack, and both PRs have merged.
@@ -321,7 +308,7 @@ python tests/test_contracts.py          # 10 contract tests
 | Sync | [`trishorts/logs`](https://github.com/trishorts/logs) |
 | Locked decisions | 59 |
 | Open gaps | 15 |
-| Gate items skipped | 2 |
+| Gate items skipped | 3 |
 
 **Worktrees** -- details in `code/PINNED.md`
 

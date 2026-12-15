@@ -685,3 +685,4 @@ Claims 43/43.
 
 **At close:** the user chose Zenodo for the residue table and asked us to ask predictSpectra how they did it (their 001 from us,
 LOGS-Z1). Their notes already show the pattern: the project writes the record and the checksums, and the owner uploads.
+The November status section is now in `.project/status-log_2026-11-19_to_2026-12-15.md`.
