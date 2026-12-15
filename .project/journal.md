@@ -641,3 +641,30 @@ its headline was not.
 
 Claims 38/38, contracts 10/10. The peer copies are pushed in PXReprise and aging; dataRepo and ptmQtl are ahead of
 their origins with other projects' commits, so they were left unpushed.
+
+## 2026-12-15: the residue mapper, and a correction that was itself wrong
+
+Resumed after four weeks. PXReprise's 025 (their #26 merged) was read; nothing was owed. aging's catalog
+`13fa99a837f00e6e` (12-10) already serves our orthology tables and 42 v2 resolutions, and aging has moved to UniProt
+2026_04 (agingPTM-v10). The pyMzLib bumps #111 to #113 all fail to compile in ptmQtl's verb, so the v2 bridge stays blocked.
+The user chose to start the residue builder.
+
+- **The mapper: mzLib #1672,** opened upstream (it depends only on merged work), six referees, board #19. `/oracle mzLib`
+  found no end-to-end residue mapping and no site window, and every piece it needs on master.
+- **The rule within a gene was measured, not chosen.** `tools/ResidueLegs` aligned 8,020 UniProt entries that differ from
+  their Ensembl protein. Identical residues in runs of 1 to 4 fall off as chance does; from 5 they do not. Titin needs
+  1.2 billion cells, above the aligner's default limit, so the mapper raises it.
+- **Checked on every residue** of the canonical human, mouse and rat proteomes (`tools/CheckResidueCorrespondence`):
+  Compara's percent identity reproduced for 85,136 of 85,136 pairs, 555,389 of 555,389 sampled residues map back, and the
+  760 pairs without a shared alignment are 009's. The full run takes about 7 minutes.
+- **Rat GSK3B failed the named-site check, and the mapper was right.** P18266 is in the database and nothing links it to its
+  gene. The guess that exact sequence would recover such entries was wrong (1 gene); names would recover about three
+  quarters. Recorded as a gap.
+- **`protein_genes` in the catalog lacks `ensembl_xref_agreement`,** found by reading the catalog's columns. 2,727 proteins
+  identified at 1% are lost to a filter on the boolean (PXReprise 026, LOGS-X1).
+- **aging 026 corrects 025, and the planned correction was wrong as well.** The notes said the misses were 874 (5.4%) and
+  1,057 (6.5%). Recomputing them before sending showed that they leave out the `disjoint` class: 965 (5.9%) and 1,225 (7.5%).
+- **The code-home rule (PXReprise 021) was confirmed by the user.** ptmQtl 014 sent the promised leg-1 residue rates and the
+  definition's amendments, and asks LOGS-P9.
+
+Claims 41/41, contracts 10/10, resolver 21/21.

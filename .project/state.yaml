@@ -459,6 +459,18 @@ decisions:
       Disagrees), appended as the last positional parameter and written as the last column
       `ensembl_xref_agreement`; every v1 column keeps its values. Built as mzLib #1578, MERGED 2026-11-12
       (7e42db89), in mzLib 1.0.598. dataRepo's 41 first v2 artefacts equal our rows on every column (037).
+  - date: 2026-12-15
+    text: >-
+      WHERE CODE LIVES, CONFIRMED (user, in this session; first made in PXReprise's session on 2026-11-19 and relayed in
+      their 021). Library code goes to mzLib. Code that runs in the pipeline or the catalog goes to
+      smith-chem-wisc/PXReprise by PR (board #29). logs keeps the definitions, its oracle and check tools, results and
+      releases, and is not merged into PXReprise.
+  - date: 2026-12-15
+    text: >-
+      RESIDUE BUILDER STARTED (user) ahead of the pyMzLib v2 bridge, which is blocked. Split in two PRs: the mapper
+      (mzLib #1672, upstream) and the table writer (to be stacked on it as a fork draft). Within one gene a residue is
+      carried over only inside an ungapped run of 5 or more identical residues, measured on 8,020 differing entries
+      (results/residue_legs_e116.json). Residues and relationship types are inputs; DEF-RESIDUE-CORRESPONDENCE v1 amended.
 
 gaps:
   - >-
@@ -577,6 +589,16 @@ gaps:
     Compara's partners for about 1 human protein in 5 (mouse) and 1 in 3 (rat)"; those are all disagreements. The
     misses are 874 (5.4%) and 1,057 (6.5%), as its body says (results/catalog_orthologs_4e486c3dcf0aa01c.md:
     only_orthology + symbol_subset_of_orthologs). Send a correction as 026 to aging once the user says yes.
+  - >-
+    RAT TARGETS WITHOUT A GENE LINK (2026-12-15). 3,920 of 21,274 rat genes with an ortholog have no entry that resolves
+    to them, so 17-19% of rows mapped to rat end at target_gene_not_in_database. About three quarters of those genes share
+    a name with an unlinked entry on the v3 database; exact sequence would recover 1. A remedy changes
+    DEF-GENE-RESOLUTION, so it needs the user's decision. Told ptmQtl (014).
+  - >-
+    PROTEIN_GENES LACKS ensembl_xref_agreement (2026-12-15): PXReprise 026, LOGS-X1 (they add it, or we open the PR).
+  - >-
+    RESIDUE TABLE SCOPE (2026-12-15): LOGS-P9 to ptmQtl, every residue (about 86 million rows, file size unmeasured) or only
+    supplied sites.
 
 skip_log:
   - date: 2026-09-22
@@ -640,6 +662,12 @@ repos:
     base_clone: 'E:\GitClones\mzLib'
     pinned: 049dd76a9524c89f45fff185606370f6bdeb2a94
     pr: "https://github.com/smith-chem-wisc/mzLib/pull/1578 (MERGED 2026-11-12 as 7e42db89, in mzLib 1.0.598; board #19 Shipped; EnsemblXrefAgreement, DEF-GENE-RESOLUTION v2)"
+  - name: mzLib
+    worktree: code/mzLib-residue-correspondence
+    branch: feat/residue-correspondence
+    base_clone: 'E:\GitClones\mzLib'
+    pinned: 2076ed0a7a022adc49b0ba07a30ce369c2928d94
+    pr: "https://github.com/smith-chem-wisc/mzLib/pull/1672 (OPEN 2026-12-15; board #19 In review; ResidueCorrespondenceMapper)"
 
 github:
   remote: "https://github.com/trishorts/logs"

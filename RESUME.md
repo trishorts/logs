@@ -127,35 +127,46 @@ Each of these cost real time on 2026-09-22.
 13. **A squash-merged base leaves its old commits on a stacked branch.** #1381 merged as one commit, so #8's
     branch still carried #1381's history. Move only your own commits: `git rebase --onto smith/master <old base>`.
 
-## Where it stands (2026-11-19)
+## Where it stands (2026-12-15)
 
-**Pick up at:** run the thread inbox (nothing was owed at close). Then put the first two items of "Open, and your
-call" to the user: confirm PXReprise 021's code-home rule, and say yes or no to message 026 to aging, correcting 025's
-headline. After that, the next build is **the pyMzLib bridge for v2**, once pyMzLib #111 (bump to mzLib 1.0.598)
-merges:
+**Pick up at:** run the thread inbox (LOGS-P9 decides what the first residue table covers; LOGS-X1 decides who adds a
+catalog column). Check mzLib #1672's review. Then build **the residue table writer**, the second half of the builder:
+- C# in mzLib, beside `OrthologySnapshotWriter`, whose Parquet helpers are private and write one row group per table, so
+  a table of 86 million rows needs several row groups. Run `/oracle mzLib` again first (its finding
+  `residue-correspondence-builder` is saved).
+- It writes the rows of `ResidueCorrespondenceMapper` with the provenance columns (`orthology_snapshot_id`, `msa_sha256`,
+  `aligner` = the mapper's `WithinGeneMethod`, both gene-set sha256s), the membership table
+  `(search_database_sha256, accession, sequence_sha256)`, and a manifest.
+- It is stacked on #1672, so it stays a draft on the trishorts fork until #1672 merges.
+- Whole proteomes or only supplied sites is LOGS-P9; the mapper does both. Measure the file size before promising (a).
+
+Then **the pyMzLib bridge for v2**, which is blocked: pyMzLib's bump PRs #111, #112 and #113 (mzLib 1.0.598, 1.0.600,
+1.0.601) all fail to compile at `pkg/bridge/PtmQtl.cs:569` (`bool?` to `bool`), which is ptmQtl's verb, not ours. Once a
+bump merges:
 - run `/bridge-oracle pyMzLib`;
 - add `ensembl_xref_agreement` to the column list in `pkg/bridge/Proteins.cs:62-68`, the test `ProteinsTests.cs:316`
-  and the spec `docs/specs/genes.resolve.yaml`;
-- it stays a draft on the trishorts fork until #111 merges.
-
-Then **the residue-correspondence builder**. ptmQtl (013) and aging (024) both asked for that order and need no date.
-- It implements `DEF-RESIDUE-CORRESPONDENCE v1` (13 outcomes, `design/DEFINITIONS.md`), written on smith/master.
-- Its key is `(accession, sequence_sha256, position)`, each row carries a 15-residue `window`, and a membership table
-  says which search databases hold each sequence. Rows cover every file any aging deposit was searched against.
-- Legs 1 and 3 use `Omics.SequenceAlignment.PairwiseAligner` (#1428). Leg 2 uses `ComparaGeneTreeAlignment` (#1465).
-  The `variant` edge reuses `VariantApplication.RestoreModificationIndex`.
-- The oracle verdict is `design/ORACLE_residue_correspondence.md`; run `/oracle mzLib` again for its home first.
-- 009 promised ptmQtl the residue-level `not_on_ensembl_protein` rate with the first build. When rows exist, tell
-  dataRepo and PXReprise how they reach the repository (dataRepo 032).
+  and the spec `docs/specs/genes.resolve.yaml`.
 
 **In flight, re-check at pickup:**
-- **pyMzLib #111** (bump to 1.0.598), open: `gh pr view 111 --repo smith-chem-wisc/pyMzLib --json state,mergedAt`.
-- **PXReprise #26** (orthology tables in the catalog), a draft on smith-chem-wisc:
-  `gh pr view 26 --repo smith-chem-wisc/PXReprise --json state,isDraft,headRefOid`. Our 024 checked `ca61ffb`; the head
-  was `339c4de` at close. If the SQL changed, re-run `python -m logs_orthology.catalog_bridge_review <catalog.duckdb>`.
-- **datarepo 1.5.0** carries v2 into aging's store, no earlier than 2026-11-20. aging (025) and dataRepo (037) know.
-- Every logs mzLib PR is merged and Shipped on board #19 (#1337, #1338, #1381, #1382, #1428, #1465, #1578). mzLib is at
-  **1.0.598**.
+- **mzLib #1672** (`ResidueCorrespondenceMapper`), open since 2026-12-15, six referees, board #19 In review:
+  `gh pr view 1672 --repo smith-chem-wisc/mzLib --json state,mergedAt,latestReviews,statusCheckRollup`. When it merges or is
+  released, tell PXReprise, aging and ptmQtl.
+- **mzLib issue #1494** (ours, not urgent): the snapshot's `source_dump` names only the file, and `Dn`/`Ds` are
+  undocumented.
+
+**Done on 2026-12-15** (the story is in `.project/journal.md`):
+- **The residue mapper is written** for `DEF-RESIDUE-CORRESPONDENCE v1`, which was amended while writing it (four columns,
+  the identical-run rule; `design/DEFINITIONS.md`). Checked on 35,318,995 residues
+  (`results/residue_correspondence_check_e116.json`); the within-gene evidence is `results/residue_legs_e116.json`.
+- **aging's catalog serves our work:** build `13fa99a837f00e6e` (2026-12-10) holds 42 v2 resolutions and the orthology
+  tables. Its `protein_genes` lacks `ensembl_xref_agreement` (PXReprise 026).
+- **aging 026 corrected 025:** a gene name misses Compara's partners for 965 (5.9%, mouse) and 1,225 (7.5%, rat) of
+  16,306 human accessions. 025's title and its 874 / 1,057 were both wrong.
+- **The code-home rule is confirmed** (below), and PXReprise #26 is merged and released.
+
+**New, not started:** rat's missing gene links. 3,920 of 21,274 rat genes with an ortholog have no linked entry. On the v3
+database about three quarters of them share a gene name with an unlinked entry, and almost none share its exact
+sequence (1 gene). Recovering them would change the gene-resolution rules, so it needs its own decision.
 
 **Done since 2026-11-10** (the story is in `.project/journal.md`, 2026-11-19):
 - **`DEF-GENE-RESOLUTION v2` shipped:** #1578 merged 2026-11-12, in mzLib 1.0.598. dataRepo built it (035, 036;
@@ -179,6 +190,10 @@ python -m logs_orthology.catalog_bridge_review <catalog.duckdb>    # PXReprise #
 
 **Decided, do not re-open:**
 
+- **Where code lives (user; made in PXReprise's session 2026-11-19, confirmed here 2026-12-15).** Library code goes to
+  mzLib. Code that runs in the pipeline or the catalog (the snapshot and gene-set builders, catalog views and checks) goes
+  to smith-chem-wisc/PXReprise by PR on board #29. logs keeps the definitions, its oracle and check tools, results and
+  releases. logs is not merged into PXReprise.
 - **Canonical v3 resolves on `DEF-GENE-RESOLUTION v1` unchanged (user, 2026-10-11).** The first canonical
   delivery does not wait for a v2. "Agrees or silent" is proposed, not promised, and waits on aging
   (REQ-AGING-9). Rejected: UniProt's links as the default (human multi-gene 71 -> 352), and a newer Ensembl
@@ -224,15 +239,6 @@ python -m logs_orthology.catalog_bridge_review <catalog.duckdb>    # PXReprise #
 
 **Open, and your call:**
 
-- **Confirm PXReprise 021's code-home rule.** It is your decision, made in PXReprise's session on 2026-11-19 and
-  relayed to us; it is not yet recorded here as a decision. No merge of logs into PXReprise. Library code stays in
-  mzLib. Code that runs in the pipeline or the catalog (the snapshot and gene-set builders, catalog views and checks)
-  goes to smith-chem-wisc/PXReprise by PR on board #29. logs keeps the definitions.
-- **Send aging 026, correcting 025's headline?** 025's title says gene-name pairing "misses Compara's partners for
-  about 1 human protein in 5 (mouse) and 1 in 3 (rat)". Those fractions are every disagreement. The misses are 874
-  (5.4%) and 1,057 (6.5%), as its body says. The thread rule is a new message, never an edit.
-- **PXReprise #26 is a draft on smith-chem-wisc**, against your 2026-10-16 rule that drafts live on the trishorts
-  fork. It is PXReprise's PR; its session passed the flag to you.
 - **`results/executive_summary_aging_2026-11-19.pdf`** (a two-page summary of this work for aging) is untracked.
   Commit it only if you want it public.
 - The occupancy-manuscript findings have not been sent to Peter. mzLib #1337 **merged** on
@@ -267,7 +273,7 @@ Sanity-check before changing anything:
 
 ```powershell
 $env:PYTHONPATH = "E:\CodeReview\logs\src"
-python tests/test_reported_claims.py    # 38 claims already sent to a partner
+python tests/test_reported_claims.py    # 41 claims already sent to a partner
 python -m logs_orthology.manifest       # regenerate results/resolver_inputs_e116.{json,md}
 python tests/test_resolve.py            # 21 resolver contracts
 python tests/test_contracts.py          # 10 contract tests
@@ -291,14 +297,14 @@ python tests/test_contracts.py          # 10 contract tests
 
 <!-- BEGIN GENERATED -- render_resume.py owns this block; edit state.yaml, not here -->
 
-**logs** &middot; phase **BUILD** (4/10) &middot; created 2026-09-22 &middot; rendered 2026-11-19
+**logs** &middot; phase **BUILD** (4/10) &middot; created 2026-09-22 &middot; rendered 2026-12-15
 
 | | |
 |---|---|
-| Commits | 177 |
+| Commits | 180 |
 | Sync | [`trishorts/logs`](https://github.com/trishorts/logs) |
-| Locked decisions | 55 |
-| Open gaps | 12 |
+| Locked decisions | 57 |
+| Open gaps | 15 |
 | Gate items skipped | 2 |
 
 **Worktrees** -- details in `code/PINNED.md`
@@ -312,5 +318,6 @@ python tests/test_contracts.py          # 10 contract tests
 | `code/mzLib-residue-aligner` | feat/protein-pairwise-alignment | `2a5f418b` | `2a5f418b` | at pin |
 | `code/mzLib-gene-tree-alignment` | feat/compara-gene-tree-alignment | `c96fafee` | `c96fafee` | at pin |
 | `code/mzLib-xref-agreement` | feat/ensembl-xref-agreement | `049dd76a` | `049dd76a` | at pin |
+| `code/mzLib-residue-correspondence` | feat/residue-correspondence | `2076ed0a` | `2076ed0a` | at pin |
 
 <!-- END GENERATED -->

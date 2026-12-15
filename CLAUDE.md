@@ -142,6 +142,13 @@ This folder is a `/project`-managed research project. **You are de facto working
 38. **dataRepo calls mzLib's resolver directly** (since datarepo 1.0.0, dataRepo 035), not pyMzLib. A change reaches
     it with the mzLib release; the pyMzLib bridge serves Python users only. `tools/ResolveSearchDb
     -p:MzLibVersion=<x.y.z>` builds against a released mzLib (default: the old pin, trap 32), each into its own `-o`.
+39. **Before correcting a number, recompute it from the pinned table's definitions.** 025's body (874 / 1,057) was trusted
+    against its title and was wrong too: it left out the `disjoint` class. The correction would have been a second error
+    (2026-12-15). "Misses" needs every class in which something is missed.
+40. **Git Bash rewrites Windows paths inside comma-joined arguments** (`a=x,F:/y` becomes `F;C:/Program Files/Git/y`).
+    Set `MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'` before running `tools/ResidueLegs` or `tools/CheckResidueCorrespondence`.
+41. **An entry can be in the database and still not be a target.** `target_gene_not_in_database` also covers entries that
+    nothing links to a gene (rat GSK3B, `P18266`). It is a gene-resolution gap, not a missing protein.
 
 ## Running things
 
@@ -154,7 +161,9 @@ python -m logs_orthology.resolve --reference          # -> results/resolution_hu
 python -m logs_orthology.resolve --accessions ids.tsv # accession[<TAB>contaminant] per line
 python tests/test_contracts.py         # 10 contract tests
 python tests/test_resolve.py           # 21 resolver contracts (last one reconciles on real data)
-python tests/test_reported_claims.py   # 38 claims already sent to a partner
+python tests/test_reported_claims.py   # 41 claims already sent to a partner
+dotnet run --project tools/ResidueLegs -c Release -- <out.json> <trees> <aa.fasta.gz> <sp>=<genes>,<xref>,<db.xml>... ...   # UniProt vs Ensembl copies within a gene
+dotnet run --project tools/CheckResidueCorrespondence -c Release -- <out.json> 116 data/compara results/gene_sets <sites.tsv> <sp>=<db.xml>,... ...   # the mapper over whole proteomes (~7 min)
 python -m logs_orthology.manifest       # -> results/resolver_inputs_e116.{json,md}
 dotnet run --project tools/BuildGeneSet -c Release -- <gtf.gz> results/gene_sets/<Species>.116.genes.tsv.gz
 dotnet run --project tools/BuildOrthologySnapshot -c Release -- 116 data/compara results/gene_sets snapshots/compara-116 homo_sapiens mus_musculus rattus_norvegicus   # out dir "-" = check only
