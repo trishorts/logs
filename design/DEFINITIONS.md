@@ -144,6 +144,47 @@ Counts are entries. The table is `results/xref_agreement_canonical-v3_e116.json`
 
 ---
 
+## `logs:DEF-GENE-RESOLUTION v3`: v2's rows, plus a gene through NCBI Gene where neither direct source has one (PROPOSED, WRITTEN, NOT RELEASED)
+
+**Status:** asked for by the user on 2026-12-15 ("fix the rat"). In review as mzLib #1673 (2026-12-15).
+PXReprise (027), aging (027) and ptmQtl (015) know. Nothing runs it yet.
+
+### Why
+In the UniProt 2026_04 rat proteome, 3,272 of 21,416 entries had no gene: UniProt's XML links none in the gene set, and
+Ensembl's UniProt xref has none either. Rat GSK3B (`P18266`) is one. Most of them carry an NCBI Gene id, and Ensembl
+publishes its own link from NCBI Gene ids to its genes (`<Species>.<Assembly>.<release>.entrez.tsv.gz`, pinned since
+2026-09-22).
+
+### What changes from v2
+- **A third input,** Ensembl's `.entrez.tsv.gz` for the species and release. A v3 run requires it.
+- **New rows, only for an entry with no gene row under v2:** one for every gene of the set that its NCBI Gene ids reach.
+  `source = ncbi_gene`. `outcome` and `n_genes` still describe the search database's own links, as for `ensembl_xref` rows.
+- **Two columns appended:** `ncbi_gene_id` (the id a row was reached through) and `ncbi_gene_xref_sha256`.
+- **Every v2 row keeps every v2 value.** A direct link is never second-guessed.
+- **The default view's filter is unchanged** (`agrees` or `silent`). New rows are `silent` unless Ensembl links the
+  accession elsewhere.
+- **Gene names are not used,** and neither is RefSeq: its ids would add 3 entries in mouse, 1 in human and none in rat.
+
+### Measured (`tools/GeneIdBridge`, `results/gene_id_bridge_e116.json`; agingPTM-v10 databases, entries)
+
+| | entries | with a gene, v2 view | with a gene, v3 view |
+|---|---:|---:|---:|
+| human | 20,652 | 19,535 (94.6%) | 19,617 (95.0%) |
+| mouse | 21,872 | 20,267 (92.7%) | 21,089 (96.4%) |
+| rat | 21,416 | 18,144 (84.7%) | 20,530 (95.9%) |
+
+**How far to trust it.** On entries whose gene UniProt and Ensembl agree on, the route gives exactly the same genes for
+99.2% (rat), 99.3% (mouse) and 99.2% (human) of those it answers, and a different gene for 22, 1 and 0 entries.
+
+**Known limits:**
+- 37 human rows are `disagrees`, so the default view leaves them out. They are entries such as HLA-DQB1 and MICA, which
+  Ensembl's xref links only to ALT-haplotype copies, while NCBI Gene leads to the primary one.
+- 18 of rat's 2,383 new pairs whose gene has a tree protein are under 50% identical to it (0.8%, against 0.1% for direct
+  links). The gene link is kept. The residue mapper refuses their residues by sequence.
+
+**Effect on residue rows** (`results/residue_correspondence_check_ncbi-genes_e116.json`, a local build of both branches):
+human to rat rows that land on a residue go from 68.2% to 78.9%, and mouse to rat from 62.9% to 73.2%.
+
 ## `logs:DEF-ORTHOLOGY v1`: the orthology store
 
 **Status:** proposed 2026-09-27 and sent to dataRepo (025) before it was built; built the same day.
