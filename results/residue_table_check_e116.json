@@ -1,0 +1,127 @@
+{
+  "table_id": "1a06d0763e1982d52229be3dbd695149dbc86f158d33cfff12efddd0f17a659d",
+  "residues": "every residue of every entry",
+  "files": 12,
+  "bytes": 358532888,
+  "bytes_per_row": 4.17,
+  "by_file": {
+    "proteins/homo_sapiens.parquet": {
+      "rows": 105231,
+      "bytes": 2357297
+    },
+    "proteins/mus_musculus.parquet": {
+      "rows": 45184,
+      "bytes": 937594
+    },
+    "proteins/rattus_norvegicus.parquet": {
+      "rows": 43317,
+      "bytes": 884392
+    },
+    "rows/homo_sapiens__homo_sapiens.parquet": {
+      "rows": 58064,
+      "bytes": 194186
+    },
+    "rows/homo_sapiens__mus_musculus.parquet": {
+      "rows": 13978544,
+      "bytes": 59199475
+    },
+    "rows/homo_sapiens__rattus_norvegicus.parquet": {
+      "rows": 12944294,
+      "bytes": 56354585
+    },
+    "rows/mus_musculus__homo_sapiens.parquet": {
+      "rows": 14194447,
+      "bytes": 60194595
+    },
+    "rows/mus_musculus__mus_musculus.parquet": {
+      "rows": 28131,
+      "bytes": 106219
+    },
+    "rows/mus_musculus__rattus_norvegicus.parquet": {
+      "rows": 17341445,
+      "bytes": 63688160
+    },
+    "rows/rattus_norvegicus__homo_sapiens.parquet": {
+      "rows": 12552415,
+      "bytes": 55714094
+    },
+    "rows/rattus_norvegicus__mus_musculus.parquet": {
+      "rows": 14863482,
+      "bytes": 58850205
+    },
+    "rows/rattus_norvegicus__rattus_norvegicus.parquet": {
+      "rows": 13985,
+      "bytes": 52086
+    }
+  },
+  "bytes_by_column": {
+    "window": 209043938,
+    "residue": 45657698,
+    "target_residue": 35665138,
+    "outcome": 23544739,
+    "target_sequence_sha256": 7343778,
+    "sequence_sha256": 5754762,
+    "target_ensembl_position": 3951541,
+    "target_position": 3562491,
+    "homology_id": 2477156,
+    "target_accession": 2231537,
+    "position": 2149746,
+    "ensembl_position": 1995321,
+    "target_ensembl_protein": 1545314,
+    "target_gene_id": 1509241,
+    "gene_id": 1398606,
+    "ensembl_protein": 1342769,
+    "accession": 798997,
+    "aligner": 611361,
+    "gene_set_sha256": 568783,
+    "target_gene_set_sha256": 568780,
+    "msa_sha256": 567194,
+    "orthology_snapshot_id": 566921,
+    "relationship_type": 479405,
+    "target_species": 152002,
+    "species": 150619,
+    "pair_status": 126524,
+    "edge_kind": 94994,
+    "resolution_outcome": 77867
+  },
+  "checks": {
+    "every_file_matches_its_manifest_sha256": true,
+    "outcome_counts_equal_the_mappers": true,
+    "rows": 85974807,
+    "rows_expected": 85974807,
+    "landed_exactly_when_there_is_a_target_position": true,
+    "identical_exactly_when_the_residues_match": true,
+    "window_is_15_characters_centred_on_the_residue": true,
+    "windows_agree_with_their_neighbours": true,
+    "every_keyed_protein_is_in_the_membership_table": true,
+    "no_duplicate_rows": true
+  },
+  "timings": {
+    "one_site": {
+      "rows": 2,
+      "ms": 727
+    },
+    "every_residue_of_one_protein": {
+      "rows": 786,
+      "ms": 738
+    },
+    "ten_thousand_human_sites": {
+      "rows": 24003,
+      "ms": 10565
+    }
+  },
+  "p53_s15": [
+    [
+      "mus_musculus",
+      "P02340",
+      "S18",
+      "identical"
+    ],
+    [
+      "rattus_norvegicus",
+      "P10361",
+      "S15",
+      "identical"
+    ]
+  ]
+}

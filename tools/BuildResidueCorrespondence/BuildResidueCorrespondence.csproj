@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Writes logs:DEF-RESIDUE-CORRESPONDENCE rows with mzLib's ResidueCorrespondenceWriter. Builds against the writer's
+       worktree (code/mzLib-residue-table, see code/PINNED.md). -->
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><Nullable>disable</Nullable><ServerGarbageCollection>true</ServerGarbageCollection>
+    <MzLibTree Condition="'$(MzLibTree)' == ''">..\..\code\mzLib-residue-table</MzLibTree></PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(MzLibTree)\mzLib\UsefulProteomicsDatabases\UsefulProteomicsDatabases.csproj" /></ItemGroup>
+</Project>

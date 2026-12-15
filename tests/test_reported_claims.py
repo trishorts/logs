@@ -804,6 +804,17 @@ def test_ncbi_gene_route_as_sent_in_027_to_pxreprise_and_aging_and_015_to_ptmqtl
     assert (rat["genes_with_an_ortholog"], rat["without_an_entry"]) == (21274, 1598)
 
 
+def test_residue_table_size_as_sent_in_016_to_ptmqtl():
+    """016-logs gave the size of a table of every residue (a trial, built without #1673's rat fix and not delivered), read
+    back by DuckDB (logs_orthology.residue_table_check)."""
+    r = json.loads((RESULTS / "residue_table_check_e116.json").read_text(encoding="utf-8"))
+    assert r["residues"] == "every residue of every entry"
+    assert (r["checks"]["rows"], r["checks"]["rows_expected"], round(r["bytes"] / 1e6)) == (85974807, 85974807, 359)
+    assert all(v for v in r["checks"].values() if isinstance(v, bool))
+    assert r["p53_s15"] == [["mus_musculus", "P02340", "S18", "identical"], ["rattus_norvegicus", "P10361", "S15", "identical"]]
+    assert r["timings"]["one_site"]["ms"] < 2000 and r["timings"]["ten_thousand_human_sites"]["rows"] == 24003
+
+
 if __name__ == "__main__":
     import traceback
 
