@@ -1,0 +1,9 @@
+# Recalled by hand as a plausibility check, not taken from a cited source. GSK3B has no answer in rat on purpose: neither
+# UniProt's XML nor Ensembl 116's xref links P18266 to its gene, so the mapper must refuse it.
+# symbol	from	position	to	expected position. Numbering differs between the species for these, or is known to agree.
+TP53	homo_sapiens	15	mus_musculus	18
+TP53	homo_sapiens	392	mus_musculus	389
+AKT1	homo_sapiens	473	mus_musculus	473
+GSK3B	homo_sapiens	9	rattus_norvegicus	9
+MAPK1	homo_sapiens	185	mus_musculus	183
+MAPK1	homo_sapiens	187	mus_musculus	185

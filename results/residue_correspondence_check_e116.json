@@ -1,0 +1,312 @@
+{
+  "definition": "logs:DEF-RESIDUE-CORRESPONDENCE v1",
+  "mzlib": "1.0.0.0",
+  "orthology_snapshot_id": "b63a3331eb87c93eee02d7ec26c9bdcc7a1479e0003b041bb33382d6810bc3c7",
+  "msa_sha256": "6550e2957259c89a56dac6516c923246d02f1f3bbc5fbef2d94ec630e9321d36",
+  "within_gene_method": "global-affine;BLOSUM62;open=11;extend=1;end-gaps=free;identical-run=5",
+  "relationship_types": [
+    "ortholog_many2many",
+    "ortholog_one2many",
+    "ortholog_one2one"
+  ],
+  "databases": [
+    {
+      "species": "homo_sapiens",
+      "file": "UP000005640_all_genecentric_2026_03_agingPTM-v8.xml",
+      "sha256": "c1a9e88f9af099af369de1a9981509e99afc84535579e399c3c24384ed328fb2",
+      "proteins": 52547,
+      "entries": 20652
+    },
+    {
+      "species": "homo_sapiens",
+      "file": "UP000005640_all_genecentric_2026_04_agingPTM-v10.xml",
+      "sha256": "79c37c81dd43fba96be96e45afbd4f9c0b63587107c6f4f5ae2afe65d01e2c38",
+      "proteins": 52571,
+      "entries": 20652
+    },
+    {
+      "species": "homo_sapiens",
+      "file": "aging_isoforms_union_human_agingPTM-v10.xml",
+      "sha256": "96a9ae78dbec9fd66be234362d70ef8222ee884a50ca4a3952a72be3c75f5c79",
+      "proteins": 113,
+      "entries": 104
+    },
+    {
+      "species": "mus_musculus",
+      "file": "UP000000589_all_genecentric_2026_03_agingPTM-v8.xml",
+      "sha256": "a57e0e81e057c4613aed1431c27cf6be504a70b941fe0145473f27f8c4d2a6c8",
+      "proteins": 22558,
+      "entries": 21860
+    },
+    {
+      "species": "mus_musculus",
+      "file": "UP000000589_all_genecentric_2026_04_agingPTM-v10.xml",
+      "sha256": "a7cc243cd2f996da80c76f4c02f9d2713578bbc018c5a417b13614ceeb2c7cb1",
+      "proteins": 22570,
+      "entries": 21872
+    },
+    {
+      "species": "mus_musculus",
+      "file": "aging_isoforms_union_mouse_agingPTM-v10.xml",
+      "sha256": "501c7001037acf1dd61631fe27a9dc11a0a1c9371f0b5e6e6b230295c43c0c2e",
+      "proteins": 56,
+      "entries": 56
+    },
+    {
+      "species": "rattus_norvegicus",
+      "file": "UP000002494_all_genecentric_2026_03_agingPTM-v8.xml",
+      "sha256": "b79e85c2e62003f36738320c528405ee123522e6a3121e9b6040d5607e13b240",
+      "proteins": 21669,
+      "entries": 21471
+    },
+    {
+      "species": "rattus_norvegicus",
+      "file": "UP000002494_all_genecentric_2026_04_agingPTM-v10.xml",
+      "sha256": "02e0bf79e499877a69507b95a8cdb33982118ccfe224103b011b79af9e553963",
+      "proteins": 21614,
+      "entries": 21416
+    },
+    {
+      "species": "rattus_norvegicus",
+      "file": "aging_isoforms_union_rat_agingPTM-v10.xml",
+      "sha256": "bd6880566fa42fcb959a793949359efdec85367929993a138a81236d9d44c929",
+      "proteins": 34,
+      "entries": 34
+    }
+  ],
+  "residues": 35318995,
+  "rows": 85974807,
+  "outcomes": {
+    "homo_sapiens-\u003Ehomo_sapiens isoform": {
+      "identical": 56124,
+      "isoform_specific": 1940
+    },
+    "homo_sapiens-\u003Emus_musculus homolog": {
+      "identical": 8861675,
+      "substituted": 2284786,
+      "target_gene_not_in_database": 1012109,
+      "no_homolog": 737346,
+      "gap_in_target": 461573,
+      "gene_not_resolved": 363431,
+      "no_shared_alignment": 149537,
+      "not_on_target_entry": 60887,
+      "not_on_ensembl_protein": 47200
+    },
+    "homo_sapiens-\u003Erattus_norvegicus homolog": {
+      "identical": 7238547,
+      "target_gene_not_in_database": 2216053,
+      "substituted": 1593830,
+      "no_homolog": 905940,
+      "gap_in_target": 394487,
+      "gene_not_resolved": 363431,
+      "no_shared_alignment": 97354,
+      "not_on_target_entry": 88570,
+      "not_on_ensembl_protein": 46082
+    },
+    "mus_musculus-\u003Ehomo_sapiens homolog": {
+      "identical": 8861675,
+      "substituted": 2284786,
+      "no_homolog": 1213301,
+      "gene_not_resolved": 1055930,
+      "gap_in_target": 339932,
+      "target_gene_not_in_database": 158334,
+      "no_shared_alignment": 153153,
+      "not_on_ensembl_protein": 88630,
+      "not_on_target_entry": 38706
+    },
+    "mus_musculus-\u003Emus_musculus isoform": {
+      "identical": 26548,
+      "isoform_specific": 1583
+    },
+    "mus_musculus-\u003Erattus_norvegicus homolog": {
+      "identical": 9426312,
+      "target_gene_not_in_database": 3364669,
+      "substituted": 1481495,
+      "gap_in_target": 1256414,
+      "gene_not_resolved": 1055930,
+      "no_homolog": 554815,
+      "not_on_ensembl_protein": 113813,
+      "not_on_target_entry": 86483,
+      "no_shared_alignment": 1514
+    },
+    "rattus_norvegicus-\u003Ehomo_sapiens homolog": {
+      "identical": 7238547,
+      "gene_not_resolved": 1966095,
+      "substituted": 1593830,
+      "no_homolog": 1067484,
+      "gap_in_target": 386615,
+      "target_gene_not_in_database": 110883,
+      "not_on_ensembl_protein": 69551,
+      "no_shared_alignment": 66481,
+      "not_on_target_entry": 52929
+    },
+    "rattus_norvegicus-\u003Emus_musculus homolog": {
+      "identical": 9426312,
+      "gene_not_resolved": 1966095,
+      "substituted": 1481495,
+      "target_gene_not_in_database": 871029,
+      "gap_in_target": 507057,
+      "no_homolog": 463225,
+      "not_on_target_entry": 73864,
+      "not_on_ensembl_protein": 73649,
+      "no_shared_alignment": 756
+    },
+    "rattus_norvegicus-\u003Erattus_norvegicus isoform": {
+      "identical": 13715,
+      "isoform_specific": 270
+    }
+  },
+  "variant_edge_outcomes_every_7th_residue": {
+    "identical": 3338658,
+    "substituted": 5135,
+    "variant_changed_span": 168
+  },
+  "compara_identity": {
+    "homo_sapiens~mus_musculus": {
+      "compared": 23286,
+      "no_shared_alignment": 478,
+      "within_0_01": 23286,
+      "within_1": 23286,
+      "largest": [
+        "90207055: 0.000",
+        "90224706: 0.000",
+        "90211139: 0.000",
+        "90210944: 0.000",
+        "90214347: 0.000"
+      ]
+    },
+    "homo_sapiens~rattus_norvegicus": {
+      "compared": 21827,
+      "no_shared_alignment": 278,
+      "within_0_01": 21827,
+      "within_1": 21827,
+      "largest": [
+        "90095287: 0.000",
+        "90081547: 0.000",
+        "90095538: 0.000",
+        "90090206: 0.000",
+        "90082608: 0.000"
+      ]
+    },
+    "mus_musculus~rattus_norvegicus": {
+      "compared": 40023,
+      "no_shared_alignment": 4,
+      "within_0_01": 40023,
+      "within_1": 40023,
+      "largest": [
+        "61671725: 0.000",
+        "61671560: 0.000",
+        "61677994: 0.000",
+        "61670588: 0.000",
+        "61682180: 0.000"
+      ]
+    }
+  },
+  "round_trip": {
+    "sampled": 555389,
+    "returned": 555389,
+    "lost": []
+  },
+  "named_sites": [
+    {
+      "symbol": "TP53",
+      "GeneId": "ENSG00000141510",
+      "from": "P04637 S15",
+      "to": "P02340 S18",
+      "outcome": "identical",
+      "expected": 18,
+      "agrees": true
+    },
+    {
+      "symbol": "TP53",
+      "GeneId": "ENSG00000141510",
+      "from": "P04637 S392",
+      "to": "P02340 S389",
+      "outcome": "identical",
+      "expected": 389,
+      "agrees": true
+    },
+    {
+      "symbol": "AKT1",
+      "GeneId": "ENSG00000142208",
+      "from": "P31749 S473",
+      "to": "P31750 S473",
+      "outcome": "identical",
+      "expected": 473,
+      "agrees": true
+    },
+    {
+      "symbol": "GSK3B",
+      "GeneId": "ENSG00000082701",
+      "from": "P49841 S9",
+      "to": " ",
+      "outcome": "target_gene_not_in_database",
+      "expected": 9,
+      "agrees": false
+    },
+    {
+      "symbol": "MAPK1",
+      "GeneId": "ENSG00000100030",
+      "from": "P28482 T185",
+      "to": "P63085 T183",
+      "outcome": "identical",
+      "expected": 183,
+      "agrees": true
+    },
+    {
+      "symbol": "MAPK1",
+      "GeneId": "ENSG00000100030",
+      "from": "P28482 Y187",
+      "to": "P63085 Y185",
+      "outcome": "identical",
+      "expected": 185,
+      "agrees": true
+    }
+  ],
+  "target_genes_without_an_entry": {
+    "homo_sapiens": {
+      "genes_with_an_ortholog": 18004,
+      "without_an_entry": 143,
+      "by_biotype": {
+        "protein_coding": 137,
+        "IG_C_gene": 3,
+        "TR_C_gene": 3
+      },
+      "entries_without_a_gene": 1121,
+      "genes_whose_protein_is_an_unlinked_entry": 2,
+      "examples": [
+        "KIF12 ENSG00000136883 = Q96FN5",
+        "LRRC7 ENSG00000033122 = Q96NW7"
+      ]
+    },
+    "mus_musculus": {
+      "genes_with_an_ortholog": 21253,
+      "without_an_entry": 1426,
+      "by_biotype": {
+        "protein_coding": 1417,
+        "IG_C_gene": 4,
+        "IG_V_gene": 4,
+        "TR_V_gene": 1
+      },
+      "entries_without_a_gene": 1607,
+      "genes_whose_protein_is_an_unlinked_entry": 1,
+      "examples": [
+        "Sis ENSMUSG00000027790 = B5THE3"
+      ]
+    },
+    "rattus_norvegicus": {
+      "genes_with_an_ortholog": 21274,
+      "without_an_entry": 3920,
+      "by_biotype": {
+        "protein_coding": 3916,
+        "IG_V_gene": 3,
+        "TR_V_gene": 1
+      },
+      "entries_without_a_gene": 3282,
+      "genes_whose_protein_is_an_unlinked_entry": 1,
+      "examples": [
+        "Gpx3 ENSRNOG00000052564 = P23764"
+      ]
+    }
+  }
+}

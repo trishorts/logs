@@ -716,6 +716,64 @@ def test_pxreprise_26_fixes_on_v2_catalog_as_sent_in_024_to_pxreprise():
     assert set(f["pten"]["status"].values()) == {"no_edge_in_shared_tree"}
 
 
+def test_gene_name_pairing_misses_as_corrected_in_026_to_aging():
+    """025-logs said a gene-name pairing misses some or all of Compara's partners for 874 (mouse) and 1,057 (rat) of
+    16,306 human accessions, and its title said 1 in 5 and 1 in 3. Both were wrong. The title counted every
+    disagreement. The body left out the accessions whose name finds partners but none of Compara's (disjoint) or only
+    some of them (overlapping_different)."""
+    sp = json.loads((RESULTS / "catalog_orthologs_4e486c3dcf0aa01c.json").read_text(encoding="utf-8"))["symbol_vs_orthology"]["species"]
+    for name, missed, none, some, differ in (("mus_musculus", 965, 767, 198, 3165), ("rattus_norvegicus", 1225, 940, 285, 5270)):
+        c = collections.Counter(sp[name]["classes"])
+        assert c["only_orthology"] + c["disjoint"] == none
+        assert c["symbol_subset_of_orthologs"] + c["overlapping_different"] == some
+        assert none + some == missed
+        # what the title wrongly called misses: everything but "same", accessions with no partner either way included
+        assert 16306 - c["same"] == differ
+        assert c["neither"] == {"mus_musculus": 824, "rattus_norvegicus": 1074}[name]
+    assert (round(100 * 965 / 16306, 1), round(100 * 1225 / 16306, 1)) == (5.9, 7.5)
+
+
+def test_protein_genes_lacks_the_agreement_as_sent_in_026_to_pxreprise():
+    """026-logs to PXReprise: aging's catalog 13fa99a837f00e6e holds v2 rows, but its protein_genes carries only the
+    boolean, so a filter on it drops proteins v2's default view keeps."""
+    r = json.loads((RESULTS / "protein_genes_agreement_13fa99a837f00e6e.json").read_text(encoding="utf-8"))
+    a, i = r["agrees_false_by_agreement"], r["of_which_in_a_target_protein_group_at_1pct"]
+    assert a["silent"]["rows"] + a["disagrees"]["rows"] == r["rows_agrees_false"] == 229526
+    assert (a["silent"]["rows"], a["silent"]["accessions"], a["silent"]["datasets"]) == (209274, 5238, 262)
+    assert (i["silent"]["accessions"], i["silent"]["datasets"]) == (2727, 238)
+    assert (i["disagrees"]["accessions"], i["disagrees"]["datasets"]) == (244, 165)
+    assert "ensembl_xref_agreement" not in r["protein_genes_columns_with_xref"]
+
+
+def test_residue_mapper_as_sent_in_014_to_ptmqtl():
+    """014-logs sent the residue rate 009 promised (not_on_ensembl_protein), the chance-match rule's evidence, and the
+    mapper's whole-proteome check (mzLib #1672)."""
+    legs = json.loads((RESULTS / "residue_legs_e116.json").read_text(encoding="utf-8"))
+    for sp, total, refused, rate in (("homo_sapiens", 11175012, 48216, 0.43), ("mus_musculus", 11232764, 94075, 0.84),
+                                     ("rattus_norvegicus", 9688212, 71276, 0.74)):
+        r, u = legs[sp], legs[sp]["leg1_unequal_pairs"]
+        short = sum(u["identical_residues_by_run_length"][str(n)] for n in range(1, 5))
+        assert r["residues_in_all_pairs"] == total
+        assert u["residues_facing_gap"] + u["residues_paired_but_different"] + short == refused
+        assert round(100 * refused / total, 2) == rate
+        assert round(100 * short / total, 2) in (0.03, 0.05, 0.11)
+    assert sum(legs[s]["entry_protein_pairs"] - legs[s]["identical_sequences"] for s in ("homo_sapiens", "mus_musculus", "rattus_norvegicus")) == 8020
+    c = json.loads((RESULTS / "residue_correspondence_check_e116.json").read_text(encoding="utf-8"))
+    assert (c["residues"], c["rows"]) == (35318995, 85974807)
+    assert c["round_trip"]["sampled"] == c["round_trip"]["returned"] == 555389
+    ids = c["compara_identity"].values()
+    assert sum(x["compared"] for x in ids) == sum(x["within_0_01"] for x in ids) == 85136
+    assert sum(x["no_shared_alignment"] for x in ids) == 760
+    landed = {}
+    for k, v in c["outcomes"].items():
+        if k.endswith("homolog"):
+            landed[k.split(" ")[0]] = round(100 * (v["identical"] + v["substituted"]) / sum(v.values()), 1)
+    assert landed == {"homo_sapiens->mus_musculus": 79.7, "homo_sapiens->rattus_norvegicus": 68.2, "mus_musculus->homo_sapiens": 78.5,
+                      "mus_musculus->rattus_norvegicus": 62.9, "rattus_norvegicus->homo_sapiens": 70.4, "rattus_norvegicus->mus_musculus": 73.4}
+    rat = c["target_genes_without_an_entry"]["rattus_norvegicus"]
+    assert (rat["genes_with_an_ortholog"], rat["without_an_entry"]) == (21274, 3920)
+
+
 if __name__ == "__main__":
     import traceback
 

@@ -1,0 +1,26 @@
+{
+  "what": "What filtering the catalog's protein_genes on ensembl_xref_agrees drops, split by gene_resolutions.ensembl_xref_agreement, which protein_genes does not carry.",
+  "read": "2026-12-15, through aging's datarepo query server (read-only); numbers copied from its answers",
+  "catalog": {"catalog_id": "13fa99a837f00e6e", "schema_version": "0.0.18", "built_by": "datarepo 1.1.0", "built_utc": "2026-12-10T21:24:35+00:00", "instance": "aging", "n_bundles": 262},
+  "gene_resolutions": {"definition_id": "logs:DEF-GENE-RESOLUTION v2", "rows": 348553, "artefacts": 42},
+  "protein_genes_columns_with_xref": ["ensembl_xref_agrees"],
+  "rows_agrees_false": 229526,
+  "agrees_false_by_agreement": {
+    "silent": {"rows": 209274, "accessions": 5238, "datasets": 262},
+    "disagrees": {"rows": 20252, "accessions": 346, "datasets": 240}
+  },
+  "of_which_in_a_target_protein_group_at_1pct": {
+    "silent": {"dataset_protein_pairs": 20426, "accessions": 2727, "datasets": 238},
+    "disagrees": {"dataset_protein_pairs": 4225, "accessions": 244, "datasets": 165}
+  },
+  "xref_agreement_rows_by_database": {
+    "mouse agingPTM-v8 (2026_03) a57e0e81": {"accessions": 21860, "silent": 1183, "disagrees": 2},
+    "mouse agingPTM-v10 (2026_04) a7cc243c": {"accessions": 21872, "silent": 1473, "disagrees": 2},
+    "human agingPTM-v8 (2026_03) c1a9e88f": {"accessions": 20652, "silent": 27, "disagrees": 359},
+    "human agingPTM-v10 (2026_04) 79c37c81": {"accessions": 20652, "silent": 34, "disagrees": 359}
+  },
+  "sql": {
+    "by_agreement": "SELECT g.ensembl_xref_agreement, count(*), count(DISTINCT p.protein_accession), count(DISTINCT p.dataset_id) FROM protein_genes p LEFT JOIN gene_resolutions g ON g.artefact_id = p.artefact_id AND g.accession = p.protein_accession AND g.gene_id IS NOT DISTINCT FROM p.gene_id AND g.source IS NOT DISTINCT FROM p.source WHERE p.ensembl_xref_agrees = false GROUP BY 1",
+    "identified": "WITH ident AS (SELECT DISTINCT dataset_id, unnest(protein_accessions) acc FROM protein_groups_1pct WHERE target_decoy='target'), s AS (SELECT DISTINCT p.dataset_id, p.protein_accession acc, g.ensembl_xref_agreement ag FROM protein_genes p JOIN gene_resolutions g ON g.artefact_id=p.artefact_id AND g.accession=p.protein_accession AND g.gene_id=p.gene_id AND g.source=p.source WHERE p.ensembl_xref_agrees=false) SELECT s.ag, count(*), count(DISTINCT s.acc), count(DISTINCT s.dataset_id) FROM s JOIN ident USING (dataset_id, acc) GROUP BY 1"
+  }
+}

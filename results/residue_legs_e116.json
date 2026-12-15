@@ -1,0 +1,368 @@
+{
+  "aligner": "global-affine;BLOSUM62;open=11;extend=1;end-gaps=free",
+  "msa_sha256": "6550e2957259c89a56dac6516c923246d02f1f3bbc5fbef2d94ec630e9321d36",
+  "view": "agrees or silent (DEF-GENE-RESOLUTION v2 default)",
+  "homo_sapiens": {
+    "databases": [
+      {
+        "file": "UP000005640_all_genecentric_2026_03_agingPTM-v8.xml",
+        "sha256": "c1a9e88f9af099af369de1a9981509e99afc84535579e399c3c24384ed328fb2",
+        "entries": 20652
+      },
+      {
+        "file": "UP000005640_all_genecentric_2026_04_agingPTM-v10.xml",
+        "sha256": "79c37c81dd43fba96be96e45afbd4f9c0b63587107c6f4f5ae2afe65d01e2c38",
+        "entries": 20652
+      },
+      {
+        "file": "aging_isoforms_union_human_agingPTM-v10.xml",
+        "sha256": "96a9ae78dbec9fd66be234362d70ef8222ee884a50ca4a3952a72be3c75f5c79",
+        "entries": 104
+      }
+    ],
+    "keys": 20766,
+    "accessions": 20764,
+    "accessions_with_several_sequences": 2,
+    "keys_whose_genes_differ_between_databases": [
+      "Q6IQ22: UP000005640_all_genecentric_2026_03_agingPTM-v8.xml=[ENSG00000206418] | UP000005640_all_genecentric_2026_04_agingPTM-v10.xml=[]"
+    ],
+    "keys_without_a_gene": 1121,
+    "entry_gene_pairs": 19767,
+    "gene_in_no_tree": 149,
+    "entry_protein_pairs": 19618,
+    "identical_sequences": 17950,
+    "residues_in_all_pairs": 11175012,
+    "residues_in_unequal_pairs": 1364175,
+    "over_default_max_cells": [
+      "Q8WXI7 (14507 x 14569)",
+      "Q8WZ42 (34350 x 35991)"
+    ],
+    "leg1_unequal_pairs": {
+      "residues_facing_gap": 33193,
+      "residues_paired_but_different": 11572,
+      "identical_residues_by_run_length": {
+        "1": 2035,
+        "2": 928,
+        "3": 360,
+        "4": 128,
+        "5": 70,
+        "6": 66,
+        "7": 42,
+        "8": 64,
+        "9": 54,
+        "10": 90,
+        "11": 44,
+        "12": 60,
+        "13": 117,
+        "14": 42,
+        "15": 75,
+        "16": 48,
+        "17": 68,
+        "18": 234,
+        "19": 38,
+        "20": 200,
+        "21\u002B": 1314647
+      },
+      "pairs_under_half_identical": [
+        "Q6ZVN7~ENSG00000127922 0.114",
+        "Q96PG8~ENSG00000105327 0.212",
+        "A0A5F9ZHS0~ENSG00000285976 0.386",
+        "Q70UQ0~ENSG00000166130 0.394",
+        "Q96JN0~ENSG00000196233 0.397",
+        "Q12797-3~ENSG00000198363 0.413",
+        "Q96PG1~ENSG00000214787 0.47",
+        "Q32MZ4~ENSG00000124831 0.478"
+      ]
+    },
+    "isoform_entries": 100,
+    "isoforms_without_canonical": [],
+    "isoform_pairs": 100,
+    "isoform_residues": 58064,
+    "isoform_unequal_pairs": {
+      "residues_facing_gap": 830,
+      "residues_paired_but_different": 848,
+      "identical_residues_by_run_length": {
+        "1": 143,
+        "2": 64,
+        "3": 27,
+        "4": 28,
+        "5": 10,
+        "6": 6,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 10,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 15,
+        "16": 0,
+        "17": 17,
+        "18": 108,
+        "19": 0,
+        "20": 0,
+        "21\u002B": 55958
+      },
+      "pairs_under_half_identical": [
+        "Q12797-3 0.413"
+      ]
+    }
+  },
+  "mus_musculus": {
+    "databases": [
+      {
+        "file": "UP000000589_all_genecentric_2026_03_agingPTM-v8.xml",
+        "sha256": "a57e0e81e057c4613aed1431c27cf6be504a70b941fe0145473f27f8c4d2a6c8",
+        "entries": 21860
+      },
+      {
+        "file": "UP000000589_all_genecentric_2026_04_agingPTM-v10.xml",
+        "sha256": "a7cc243cd2f996da80c76f4c02f9d2713578bbc018c5a417b13614ceeb2c7cb1",
+        "entries": 21872
+      },
+      {
+        "file": "aging_isoforms_union_mouse_agingPTM-v10.xml",
+        "sha256": "501c7001037acf1dd61631fe27a9dc11a0a1c9371f0b5e6e6b230295c43c0c2e",
+        "entries": 56
+      }
+    ],
+    "keys": 22514,
+    "accessions": 22508,
+    "accessions_with_several_sequences": 6,
+    "keys_whose_genes_differ_between_databases": [
+      "P35283: UP000000589_all_genecentric_2026_03_agingPTM-v8.xml=[ENSMUSG00000023460] | UP000000589_all_genecentric_2026_04_agingPTM-v10.xml=[]",
+      "P0C1V4: UP000000589_all_genecentric_2026_03_agingPTM-v8.xml=[ENSMUSG00000078577] | UP000000589_all_genecentric_2026_04_agingPTM-v10.xml=[]"
+    ],
+    "keys_without_a_gene": 1607,
+    "entry_gene_pairs": 21389,
+    "gene_in_no_tree": 90,
+    "entry_protein_pairs": 21299,
+    "identical_sequences": 18535,
+    "residues_in_all_pairs": 11232764,
+    "residues_in_unequal_pairs": 1923296,
+    "over_default_max_cells": [
+      "A2ASS6 (35213 x 35390)"
+    ],
+    "leg1_unequal_pairs": {
+      "residues_facing_gap": 67032,
+      "residues_paired_but_different": 21292,
+      "identical_residues_by_run_length": {
+        "1": 3693,
+        "2": 1460,
+        "3": 474,
+        "4": 124,
+        "5": 90,
+        "6": 54,
+        "7": 98,
+        "8": 40,
+        "9": 126,
+        "10": 110,
+        "11": 110,
+        "12": 96,
+        "13": 104,
+        "14": 98,
+        "15": 195,
+        "16": 192,
+        "17": 119,
+        "18": 180,
+        "19": 152,
+        "20": 100,
+        "21\u002B": 1827357
+      },
+      "pairs_under_half_identical": [
+        "L7MTY8~ENSMUSG00000079038 0.005",
+        "Q8VGT2~ENSMUSG00000084387 0.006",
+        "Q3TTC2~ENSMUSG00000046873 0.013",
+        "Q9JM62~ENSMUSG00000035504 0.015",
+        "Q64364~ENSMUSG00000044303 0.024",
+        "Q80X45~ENSMUSG00000068732 0.027",
+        "P20863~ENSMUSG00000087408 0.031",
+        "P0DP99~ENSMUSG00000073155 0.085",
+        "Q8VCP8~ENSMUSG00000078941 0.087",
+        "K7N5T5~ENSMUSG00000108464 0.251",
+        "Q8C5Y2~ENSMUSG00000056509 0.275",
+        "A0ACP0N5F9~ENSMUSG00000109745 0.288",
+        "A0A9L6KDW7~ENSMUSG00000120166 0.316",
+        "ENSMUSP00000141730~ENSMUSG00000039542 0.327",
+        "A0A1W2P791~ENSMUSG00000094622 0.342",
+        "A0A1W2P791~ENSMUSG00000096718 0.342",
+        "A0ACP0BRJ1~ENSMUSG00000079659 0.347",
+        "Q6ZPI3~ENSMUSG00000025019 0.374",
+        "P58686~ENSMUSG00000039195 0.386",
+        "Q9DBZ1~ENSMUSG00000019975 0.397",
+        "A0ACP0P1P7~ENSMUSG00000092277 0.41",
+        "Q8BSY0-2~ENSMUSG00000028207 0.449",
+        "O54931~ENSMUSG00000090053 0.455",
+        "Q3TXT3~ENSMUSG00000038544 0.471",
+        "Q9CQI6~ENSMUSG00000031827 0.472",
+        "P28662~ENSMUSG00000047843 0.472",
+        "Q91VR7~ENSMUSG00000027602 0.488"
+      ]
+    },
+    "isoform_entries": 47,
+    "isoforms_without_canonical": [],
+    "isoform_pairs": 47,
+    "isoform_residues": 28131,
+    "isoform_unequal_pairs": {
+      "residues_facing_gap": 629,
+      "residues_paired_but_different": 719,
+      "identical_residues_by_run_length": {
+        "1": 147,
+        "2": 56,
+        "3": 24,
+        "4": 8,
+        "5": 0,
+        "6": 6,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 14,
+        "15": 15,
+        "16": 48,
+        "17": 0,
+        "18": 0,
+        "19": 0,
+        "20": 0,
+        "21\u002B": 26465
+      },
+      "pairs_under_half_identical": [
+        "Q8BSY0-2 0.449"
+      ]
+    }
+  },
+  "rattus_norvegicus": {
+    "databases": [
+      {
+        "file": "UP000002494_all_genecentric_2026_03_agingPTM-v8.xml",
+        "sha256": "b79e85c2e62003f36738320c528405ee123522e6a3121e9b6040d5607e13b240",
+        "entries": 21471
+      },
+      {
+        "file": "UP000002494_all_genecentric_2026_04_agingPTM-v10.xml",
+        "sha256": "02e0bf79e499877a69507b95a8cdb33982118ccfe224103b011b79af9e553963",
+        "entries": 21416
+      },
+      {
+        "file": "aging_isoforms_union_rat_agingPTM-v10.xml",
+        "sha256": "bd6880566fa42fcb959a793949359efdec85367929993a138a81236d9d44c929",
+        "entries": 34
+      }
+    ],
+    "keys": 21608,
+    "accessions": 21608,
+    "accessions_with_several_sequences": 0,
+    "keys_whose_genes_differ_between_databases": [
+      "O89000: UP000002494_all_genecentric_2026_03_agingPTM-v8.xml=[ENSRNOG00000017105] | UP000002494_all_genecentric_2026_04_agingPTM-v10.xml=[]",
+      "P35284: UP000002494_all_genecentric_2026_03_agingPTM-v8.xml=[ENSRNOG00000019295] | UP000002494_all_genecentric_2026_04_agingPTM-v10.xml=[]",
+      "P70553: UP000002494_all_genecentric_2026_03_agingPTM-v8.xml=[ENSRNOG00000014956] | UP000002494_all_genecentric_2026_04_agingPTM-v10.xml=[]"
+    ],
+    "keys_without_a_gene": 3282,
+    "entry_gene_pairs": 18523,
+    "gene_in_no_tree": 158,
+    "entry_protein_pairs": 18365,
+    "identical_sequences": 14777,
+    "residues_in_all_pairs": 9688212,
+    "residues_in_unequal_pairs": 1911935,
+    "over_default_max_cells": [],
+    "leg1_unequal_pairs": {
+      "residues_facing_gap": 24234,
+      "residues_paired_but_different": 36420,
+      "identical_residues_by_run_length": {
+        "1": 6236,
+        "2": 2754,
+        "3": 1128,
+        "4": 504,
+        "5": 455,
+        "6": 438,
+        "7": 441,
+        "8": 272,
+        "9": 378,
+        "10": 230,
+        "11": 319,
+        "12": 252,
+        "13": 377,
+        "14": 280,
+        "15": 315,
+        "16": 320,
+        "17": 340,
+        "18": 288,
+        "19": 209,
+        "20": 360,
+        "21\u002B": 1835385
+      },
+      "pairs_under_half_identical": [
+        "Q5XIL6~ENSRNOG00000080504 0",
+        "Q5PQJ5~ENSRNOG00000012563 0.001",
+        "D4A1N8~ENSRNOG00000053583 0.003",
+        "Q99PT0~ENSRNOG00000053814 0.003",
+        "P62919~ENSRNOG00000004484 0.004",
+        "Q5GH56~ENSRNOG00000009191 0.005",
+        "G3V8R8~ENSRNOG00000060693 0.006",
+        "Q6QDP7~ENSRNOG00000026705 0.006",
+        "D3ZN20~ENSRNOG00000048733 0.006",
+        "P09810~ENSRNOG00000011488 0.007",
+        "Q6AXX4~ENSRNOG00000003599 0.007",
+        "G3V8T1~ENSRNOG00000061152 0.011",
+        "D3ZTX0~ENSRNOG00000042070 0.013",
+        "P15178~ENSRNOG00000003703 0.014",
+        "A0ABK0LN78~ENSRNOG00000048651 0.014",
+        "Q9JJM7~ENSRNOG00000029912 0.019",
+        "A0A8I5ZQ82~ENSRNOG00000009075 0.021",
+        "A0A8L2Q9Y5~ENSRNOG00000075307 0.022",
+        "Q8K4P2~ENSRNOG00000036686 0.024",
+        "D3ZKU7~ENSRNOG00000007784 0.04",
+        "Q6MG14~ENSRNOG00000071251 0.042",
+        "P19944~ENSRNOG00000011947 0.044",
+        "D3ZXW3~ENSRNOG00000039949 0.044",
+        "A0A8I6GI72~ENSRNOG00000021259 0.053",
+        "B2GUY9~ENSRNOG00000033694 0.084",
+        "Q5BK20~ENSRNOG00000024635 0.2",
+        "P10158~ENSRNOG00000020552 0.213",
+        "D4ADR3~ENSRNOG00000072192 0.231",
+        "P62804~ENSRNOG00000054017 0.252",
+        "Q5PPP2~ENSRNOG00000031162 0.261",
+        "Q6P6S5~ENSRNOG00000001629 0.31",
+        "P20759~ENSRNOG00000034190 0.316",
+        "G3V6F9~ENSRNOG00000003546 0.434",
+        "D3ZQP2~ENSRNOG00000008025 0.496"
+      ]
+    },
+    "isoform_entries": 29,
+    "isoforms_without_canonical": [],
+    "isoform_pairs": 29,
+    "isoform_residues": 13985,
+    "isoform_unequal_pairs": {
+      "residues_facing_gap": 90,
+      "residues_paired_but_different": 142,
+      "identical_residues_by_run_length": {
+        "1": 21,
+        "2": 10,
+        "3": 3,
+        "4": 4,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 9,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 14,
+        "15": 0,
+        "16": 0,
+        "17": 17,
+        "18": 36,
+        "19": 19,
+        "20": 0,
+        "21\u002B": 13620
+      },
+      "pairs_under_half_identical": []
+    }
+  }
+}
